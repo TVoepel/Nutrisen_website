@@ -50,11 +50,20 @@ def cell(item, geo):
     v = vals.get(str(pos)) if isinstance(vals, dict) else vals[pos]
     return v, flags.get(str(pos))
 items = {c: dim['am_item']['category']['label'][c] for c in idx['am_item']}
-GROUPS = {'N': ('AM203111', 'AM203112', 'AM203113', 'AM203114', 'AM203115', 'AM203116', 'AM203117', 'AM203118', 'AM203119'),
-          'P': ('AM203121',), 'K': ('AM203131', 'AM203132', 'AM203133')}
+def group_of(code):
+    """Reference group from the Eurostat product code: AM20311x = N, AM20313x = K; each phosphate product (AM20312x) is its own
+    group, because single superphosphate (under 25%) and triple superphosphate (over 40%) differ strongly in price per tonne of
+    nutrient. Eurostat adds products now and then (AM203122 triple superphosphate in November 2026); they are sorted in automatically."""
+    if len(code) != 8 or not code.startswith('AM2031'): return None
+    return {'1': 'N', '2': 'P-' + code, '3': 'K'}.get(code[6])
+GROUPS = {}
+for it in items:
+    g = group_of(it)
+    if g: GROUPS.setdefault(g, []).append(it)
+    else: print(f'  note: product {it} ({items[it]}) has no known nutrient group and is not used', file=sys.stderr)
 median = {}   # reference per product = median of its nutrient group (robust even for products reported by few countries)
 for grp in GROUPS.values():
-    xs = [cell(it, g)[0] for it in grp if it in items for g in idx['geo']]; xs = [x for x in xs if x]
+    xs = [cell(it, g)[0] for it in grp for g in idx['geo']]; xs = [x for x in xs if x]
     for it in grp: median[it] = statistics.median(xs) if xs else None
 countries = {}
 for code, (de, en) in NAMES.items():
@@ -63,7 +72,9 @@ for code, (de, en) in NAMES.items():
         for it in items:
             v, fl = cell(it, code)
             if not v: continue
-            if median[it] and 0.6 * median[it] <= v <= 1.7 * median[it]: prices[it] = {'v': round(v, 2), 'p': 1 if fl == 'p' else 0}
+            m = median.get(it)
+            if m is None and it not in median: continue   # product without nutrient group
+            if m and 0.6 * m <= v <= 1.7 * m: prices[it] = {'v': round(v, 2), 'p': 1 if fl == 'p' else 0}
             else: excluded.append(it)
     countries[code] = {'de': de, 'en': en, 'prices': prices, 'excluded': excluded, 'reported': code in idx['geo']}
 upd = next((a['date'] for a in d['extension']['annotation'] if a.get('type') == 'UPDATE_DATA'), d.get('updated'))
@@ -83,7 +94,7 @@ out = {
     'retrieved': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d'),
     'eurostat': {'dataset': 'apri_aip_ft', 'label': d['label'], 'year': int(year), 'updated': upd[:10], 'unit': 'EUR per tonne of nutrient',
                  'url': 'https://ec.europa.eu/eurostat/databrowser/view/apri_aip_ft', 'median': median,
-                 'rule': 'Values outside 0.6x-1.7x of the EU median of the same nutrient group (all N products, P, K) are not used (probable unit differences in reporting).'},
+                 'rule': 'Values outside 0.6x-1.7x of the EU median of the same group (all N products; each P product; all K products) are not used (probable unit differences in reporting).'},
     'items': items, 'countries': countries,
     'agridata': {'unit': 'EUR per tonne (as published, aggregated by nutrient)', 'ref_year': int(year),
                  'url': 'https://agridata.ec.europa.eu/extensions/DashboardFertiliser/FertiliserPrices.html', **agri}}

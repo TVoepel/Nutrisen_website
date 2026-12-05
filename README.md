@@ -52,6 +52,13 @@ The page `/the-npknowledge/` (placeholder text, not linked anywhere) was removed
 
 ## Changes beyond the mirror
 
+- **Fertilizer price update fixed (2026-12-05):** the monthly workflow failed on 4 December 2026 with `KeyError: 'AM203122'`. With its update of
+  10 November 2026 Eurostat added triple superphosphate (TSP, over 40%) to `apri_aip_ft`, and `tools/fetch_prices.py` only knew a fixed product list.
+  The script now sorts products into reference groups by their code (AM20311x nitrogen, AM20313x potassium, each AM20312x phosphate product on its
+  own, because single and triple superphosphate differ strongly in price per tonne of nutrient) and skips an unknown code with a note instead of
+  failing. All prices used so far stay the same; TSP prices of 8 countries are added (not used by the calculator, which works with nitrogen).
+  The workflow now uses `actions/checkout@v5` and `actions/setup-python@v6` (Node 24 instead of the deprecated Node 20).
+
 - **Reader mode with the full content (2026-11-18):** Safari Reader and Firefox Reader View (Readability) dropped boxes with a few links
   and short text: the molecule pipeline on Medical, the calculator result on Home and Agriculture, the intro of the fertilizer calculator,
   the closing cards on Home and the contact card on "Test your field". `tools/reader_mode.py` (after `apply_design_system.py`, before
