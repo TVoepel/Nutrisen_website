@@ -52,6 +52,12 @@ The page `/the-npknowledge/` (placeholder text, not linked anywhere) was removed
 
 ## Changes beyond the mirror
 
+- **Nutrient-prices article, update December 2026 (2026-12-05):** new section "Update December 2026: what has changed" / "Aktualisierung Dezember 2026:
+  was sich geändert hat" with the Eurostat update of 10 November 2026 (triple superphosphate added, 14 products, 12 reporting Member States, EU medians
+  per tonne of nutrient TSP about 1,270 and SSP about 2,230 euro, no change to the prices used by the calculator) and the status of the Agri-food data
+  portal (latest month September 2026: N 469, P 742, K 363 euro per tonne). New FAQ entry; "last updated in October 2026" corrected. Blog posts can now
+  carry an update date (`updated`, `updated_txt` in `tools/blog_content.py`): it is shown in the article header and used as `dateModified` by `tools/seo.py`.
+
 - **Fertilizer price update fixed (2026-12-05):** the monthly workflow failed on 4 December 2026 with `KeyError: 'AM203122'`. With its update of
   10 November 2026 Eurostat added triple superphosphate (TSP, over 40%) to `apri_aip_ft`, and `tools/fetch_prices.py` only knew a fixed product list.
   The script now sorts products into reference groups by their code (AM20311x nitrogen, AM20313x potassium, each AM20312x phosphate product on its

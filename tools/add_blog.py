@@ -75,6 +75,10 @@ def write(rel_dir, text):
 def meta(post):
     return ('<p class="ns-blog-meta"><time datetime="%s">%s</time><span aria-hidden="true">·</span><span>%d min read</span></p>'
             % (post.get('date', BC.DATE), E(post.get('date_txt', BC.DATE_TXT)['en']), BC.minutes(post)))
+def meta_article(post):
+    m = meta(post)
+    if not post.get('updated'): return m
+    return m.replace('</p>', '<span aria-hidden="true">·</span><span>%s <time datetime="%s" data-updated>%s</time></span></p>' % (E(BC.BLOG['updated']['en']), post['updated'], E(post['updated_txt']['en'])), 1)
 
 # index
 cards = ''.join('<article class="ns-blog-card"><p class="ns-blog-tag">%s</p><h2><a href="%s/">%s</a></h2><p class="ns-blog-ex">%s</p>%s<a class="ns-blog-more" href="%s/">%s</a></article>'
@@ -108,7 +112,7 @@ for p in BC.POSTS:
             '<div class="ns-blog-q"><h3>%s</h3><p>%s</p></div>' % (E(q['en']), E(a['en'])) for q, a in p['faq']))
     page = ('<div class="ns-blog"><header class="ns-blog-hero"><div class="ns-blog-wrap narrow"><a class="ns-blog-back" href="../">%s</a><p class="ns-blog-tag">%s</p><h1>%s</h1>%s</div></header>'
             '<div class="ns-blog-wrap narrow"><article class="ns-blog-article">%s%s</article></div></div>') % (
-            E(BC.BLOG['back']['en']), E(p['tag']['en']), E(p['title']['en']), meta(p), ''.join(body), faq + src)
+            E(BC.BLOG['back']['en']), E(p['tag']['en']), E(p['title']['en']), meta_article(p), ''.join(body), faq + src)
     write(d, build(page, d, p['title']['en'], p['excerpt']['en']))
 # facts page: "NutriSen at a glance" (key facts, FAQ, links)
 FP = FC.FACTS; fd = FP['slug']

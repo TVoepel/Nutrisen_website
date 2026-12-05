@@ -179,7 +179,8 @@ def process(f, d):
                       'datePublished': re.search(r'datetime="([\d-]+)"', t).group(1) if re.search(r'datetime="([\d-]+)"', t) else '2026-11-01',
                       'image': img, 'mainEntityOfPage': page_url, 'author': {'@id': BASE + '/#organization'},
                       'publisher': ORG_MIN})
-        graph[-1]['dateModified'] = graph[-1]['datePublished']
+        mu = re.search(r'datetime="([\d-]+)" data-updated', t)
+        graph[-1]['dateModified'] = mu.group(1) if mu else graph[-1]['datePublished']
         cp = next((x for x in BC.POSTS if x['slug'] == key.split('/', 1)[1]), {}).get('citation')
         if cp:
             graph[-1]['citation'] = {'@type': 'ScholarlyArticle', 'name': cp['name'], 'sameAs': 'https://doi.org/' + cp['doi'], 'datePublished': cp['date'],
