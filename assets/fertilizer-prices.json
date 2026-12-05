@@ -45,6 +45,7 @@
     "AM203113",
     "AM203116",
     "AM203118",
+    "AM203122",
     "AM203131"
    ],
    "prices": {
@@ -66,6 +67,7 @@
     "AM203118",
     "AM203119",
     "AM203121",
+    "AM203122",
     "AM203131",
     "AM203133"
    ],
@@ -87,6 +89,10 @@
     "AM203116": {
      "p": 0,
      "v": 1616.77
+    },
+    "AM203122": {
+     "p": 0,
+     "v": 2008
     }
    },
    "reported": true
@@ -130,6 +136,10 @@
      "p": 0,
      "v": 2784.51
     },
+    "AM203122": {
+     "p": 0,
+     "v": 1368.28
+    },
     "AM203131": {
      "p": 0,
      "v": 718.69
@@ -153,6 +163,10 @@
     "AM203118": {
      "p": 0,
      "v": 1166.32
+    },
+    "AM203122": {
+     "p": 0,
+     "v": 1235.41
     },
     "AM203132": {
      "p": 0,
@@ -189,6 +203,10 @@
     "AM203118": {
      "p": 0,
      "v": 1869.99
+    },
+    "AM203122": {
+     "p": 0,
+     "v": 1557.23
     },
     "AM203131": {
      "p": 0,
@@ -286,6 +304,10 @@
      "p": 0,
      "v": 1812.22
     },
+    "AM203122": {
+     "p": 0,
+     "v": 1226
+    },
     "AM203131": {
      "p": 0,
      "v": 812.67
@@ -328,6 +350,10 @@
     "AM203119": {
      "p": 0,
      "v": 1411.75
+    },
+    "AM203122": {
+     "p": 0,
+     "v": 1335.39
     },
     "AM203131": {
      "p": 0,
@@ -490,6 +516,10 @@
      "p": 0,
      "v": 2451.8
     },
+    "AM203122": {
+     "p": 0,
+     "v": 1475.21
+    },
     "AM203131": {
      "p": 0,
      "v": 647.34
@@ -570,6 +600,10 @@
      "p": 0,
      "v": 2807.53
     },
+    "AM203122": {
+     "p": 0,
+     "v": 1301.4
+    },
     "AM203131": {
      "p": 0,
      "v": 682.22
@@ -596,6 +630,7 @@
     "AM203113",
     "AM203116",
     "AM203118",
+    "AM203122",
     "AM203131",
     "AM203133"
    ],
@@ -616,6 +651,7 @@
     "AM203118",
     "AM203119",
     "AM203121",
+    "AM203122",
     "AM203132"
    ],
    "prices": {
@@ -745,13 +781,14 @@
    "AM203118": 1152.9,
    "AM203119": 1152.9,
    "AM203121": 2232.71,
+   "AM203122": 1268.4050000000002,
    "AM203131": 716.925,
    "AM203132": 716.925,
    "AM203133": 716.925
   },
-  "rule": "Values outside 0.6x-1.7x of the EU median of the same nutrient group (all N products, P, K) are not used (probable unit differences in reporting).",
+  "rule": "Values outside 0.6x-1.7x of the EU median of the same group (all N products; each P product; all K products) are not used (probable unit differences in reporting).",
   "unit": "EUR per tonne of nutrient",
-  "updated": "2026-10-02",
+  "updated": "2026-11-10",
   "url": "https://ec.europa.eu/eurostat/databrowser/view/apri_aip_ft",
   "year": 2025
  },
@@ -766,9 +803,10 @@
   "AM203118": "Urea ammonium nitrate (UAN) 27-37%",
   "AM203119": "Urea ammonium nitrate + S (UAN-26S) 22-32% N+S",
   "AM203121": "Single superphosphate (SSP) under 25% - all forms",
+  "AM203122": "Triple superphosphate (TSP) over 40% - all forms",
   "AM203131": "Potassium chloride (KCl) 55-65% - granular/compacted",
   "AM203132": "Potassium chloride (KCl) 55-65% - prilled",
   "AM203133": "Potassium sulphate (K2SO4) 45-55% - all forms"
  },
- "retrieved": "2026-11-02"
+ "retrieved": "2026-12-05"
 }
