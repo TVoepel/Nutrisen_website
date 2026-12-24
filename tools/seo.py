@@ -29,7 +29,7 @@ ORG = {
     'url': BASE + '/', 'logo': BASE + '/assets/nutrisen-logo.webp', 'email': 'info@nutrisen.eu',
     'telephone': '+4923113707127', 'foundingDate': '2023', 'legalName': 'NutriSen GmbH',
     'identifier': {'@type': 'PropertyValue', 'name': 'Handelsregister', 'value': 'HRB 13438, Amtsgericht Straubing'},
-    'address': {'@type': 'PostalAddress', 'streetAddress': 'Europaring 4', 'postalCode': '94315',
+    'address': {'@type': 'PostalAddress', 'streetAddress': 'Schulgasse 29', 'postalCode': '94315',
                 'addressLocality': 'Straubing', 'addressCountry': 'DE'},
     'knowsAbout': ['nitrate sensing in plant juice', 'fertilisation', 'electrochemical biosensors', 'digital health biosensors'],
     'member': [person('Tobias Vöpel', 'co-CEO', 'https://www.linkedin.com/in/tobias-v%C3%B6pel-6b159756'),
@@ -66,7 +66,7 @@ T = {
   'blog/oxygen-scavenger-science-advances': ('Science Advances: oxygen scavenger for biosensors | NutriSen',
        'New paper in Science Advances: an enzymatic oxygen scavenger lifts the accuracy of oxidase-based biosensors for glucose, lactate and creatinine to 99%.'),
   'legal-notice': ('NutriSen GmbH Legal Notice',
-       'Legal notice (courtesy translation) of NutriSen GmbH, Europaring 4, 94315 Straubing, Germany. The German Impressum is binding.'),
+       'Legal notice (courtesy translation) of NutriSen GmbH, Schulgasse 29, 94315 Straubing, Germany. The German Impressum is binding.'),
   'privacy-policy': ('Privacy Policy | NutriSen',
        'How NutriSen GmbH handles personal data on this website (courtesy translation). The German privacy policy is binding.'),
  },
@@ -95,7 +95,7 @@ T = {
   'blog/oxygen-scavenger-science-advances': ('Science Advances: Sauerstofffänger für Biosensoren | NutriSen',
        'Neues Paper in Science Advances: Ein enzymatischer Sauerstofffänger hebt die Genauigkeit Oxidase-basierter Biosensoren für Glukose, Laktat und Kreatinin auf 99 %.'),
   'impressum': ('NutriSen GmbH Impressum',
-       'Impressum der NutriSen GmbH, Europaring 4, 94315 Straubing: Verantwortliche, Kontakt, Geschäftsführung und Registerdaten.'),
+       'Impressum der NutriSen GmbH, Schulgasse 29, 94315 Straubing: Verantwortliche, Kontakt, Geschäftsführung und Registerdaten.'),
   'datenschutzerklarung': ('Datenschutzerklärung | NutriSen',
        'Datenschutzerklärung der NutriSen GmbH: wie wir personenbezogene Daten auf dieser Website verarbeiten.'),
  },
@@ -295,7 +295,7 @@ def llms(done):
     out += ['## Deutsch (German versions)'] + [line(k, 'de') for k in
             ['nutrisen-at-a-glance', 'agriculture', 'agriculture/how-does-it-work', 'agriculture/use-cases', 'agriculture/calculator',
              'agriculture/test-your-field', 'medical', 'blog'] if (k, 'de') in info] + ['']
-    out += ['## Contact', '- info@nutrisen.eu, +49 231 13707127, Europaring 4, 94315 Straubing, Germany', '']
+    out += ['## Contact', '- info@nutrisen.eu, +49 231 13707127, Schulgasse 29, 94315 Straubing, Germany', '']
     open(os.path.join(ROOT, 'llms.txt'), 'w', encoding='utf-8').write('\n'.join(out))
 
 def main():

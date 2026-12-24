@@ -52,6 +52,9 @@ The page `/the-npknowledge/` (placeholder text, not linked anywhere) was removed
 
 ## Changes beyond the mirror
 
+- **Address (2026-12-24):** the company address is now Schulgasse 29, 94315 Straubing. It appears in the Impressum, the legal notice, "At a glance", the
+  descriptions and structured data for search engines (`tools/seo.py`), `llms.txt`, `tools/restyle.py`, `tools/facts_content.py` and `tools/i18n_strings.py`.
+
 - **About us, LiveSen-MAP (2026-12-24):** new timeline entry "2023–2026, EIC Transition LiveSen-MAP" in both languages. Facts only from CORDIS (project
   101112868, 1 June 2023 to 31 May 2026, coordinator TUM; article 467880) and the TUM press releases of 20 July 2023 and 27 May 2025. Built by `about()` in
   `tools/restyle.py`; the German addresses of the external pages are in `LINKS_DE` in `tools/i18n_strings.py`. The photo

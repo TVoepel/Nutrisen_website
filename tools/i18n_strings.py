@@ -380,7 +380,7 @@ EN_LEGAL = {
     'Diese Webseite verwendet Webanalytics. Dabei werden keine personenbezogenen Daten verwendet oder Cookies verwendet. Besucher werden z.B. über die IP-Adresse und Browserkennungen eindeutig identifiziert werden. Dabei werden die IP-Adresse und Browserkennung anonymisiert gespeichert, damit keine Rückschlüsse auf die einzelnen Besucher mehr gezogen werden können.':
         'This website uses web analytics. No personal data or cookies are used in the process. Visitors may be uniquely identified, for example, via their IP address and browser identifiers. The IP address and browser identifier are stored in anonymized form so that no conclusions can be drawn about individual visitors.',
 }
-KEEP_LEGAL = {'Use cases', 'Calculator', 'NutriSen GmbH', 'Europaring 4', '94315 Straubing', 'Email: info@nutrisen.eu',
+KEEP_LEGAL = {'Use cases', 'Calculator', 'NutriSen GmbH', 'Schulgasse 29', '94315 Straubing', 'Email: info@nutrisen.eu',
               'Tobias Vöpel & Alaa A. Oughli', 'HRB 13438', 'How does it work', 'Test your field',
               '© Copyright. All rights reserved.'}
 

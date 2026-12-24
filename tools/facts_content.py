@@ -18,7 +18,7 @@ FACTS = {
  'rows': [
   (T('Company', 'Unternehmen'), T('NutriSen GmbH', 'NutriSen GmbH')),
   (T('Founded', 'Gegründet'), T('2023', '2023')),
-  (T('Headquarters', 'Sitz'), T('Europaring 4, 94315 Straubing, Germany', 'Europaring 4, 94315 Straubing, Deutschland')),
+  (T('Headquarters', 'Sitz'), T('Schulgasse 29, 94315 Straubing, Germany', 'Schulgasse 29, 94315 Straubing, Deutschland')),
   (T('Commercial register', 'Handelsregister'), T('HRB 13438, Amtsgericht Straubing', 'HRB 13438, Amtsgericht Straubing')),
   (T('Managing directors', 'Geschäftsführer'), T('Tobias Vöpel and Alaa A. Oughli', 'Tobias Vöpel und Alaa A. Oughli')),
   (T('Team', 'Team'), T('Tobias Vöpel, co-CEO. Alaa Oughli, CTO. Nicolas Plumeré, CSO.', 'Tobias Vöpel, Co-CEO. Alaa Oughli, CTO. Nicolas Plumeré, CSO.')),
