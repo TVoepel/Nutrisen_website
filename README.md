@@ -54,7 +54,8 @@ The page `/the-npknowledge/` (placeholder text, not linked anywhere) was removed
 
 - **Fertilizer calculator, savings with footnote (2026-12-24):** the result is now labelled "Possible savings with NutriSen*" / "Mögliche Einsparung mit
   NutriSen*". The footnote below the amount says that these are example calculations and that the savings are possible, depend on individual conditions and
-  cannot be guaranteed. Texts in `assets/fcalc.js` (`sav`, `fn`), style `.ns-fc-fn` in `assets/fcalc.css`.
+  cannot be guaranteed. If the NutriSen side is more expensive, the label is "Extra cost" / "Mehrkosten" and the footnote about savings is hidden. Texts in
+  `assets/fcalc.js` (`sav`, `more`, `fn`), style `.ns-fc-fn` in `assets/fcalc.css`.
 
 - **"How does it work" / "So funktioniert es" rebuilt from the pitch decks (2026-12-24):** the six cards with old app mock-ups are replaced by: headline with
   the validated nutrients, five steps with photos, comparison with the lab, three app screens (app in testing, launch expected in 2027, works without
