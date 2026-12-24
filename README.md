@@ -57,7 +57,8 @@ The page `/the-npknowledge/` (placeholder text, not linked anywhere) was removed
   `tools/restyle.py`; the German addresses of the external pages are in `LINKS_DE` in `tools/i18n_strings.py`. The photo
   (`assets/about-livesen-map-480|800.webp`) is a square crop of the reader photo from "How does it work". The English REDOX SHIELDS button now opens the
   English CORDIS page instead of the German one.
-- **Legal notice (2026-12-24):** the note on the English page links to the binding German Impressum.
+- **Legal notice and privacy policy (2026-12-24):** the note on the English pages links to the binding German version (Impressum, Datenschutzerklärung).
+- **At a glance, LiveSen-MAP (2026-12-24):** added to "Research origin" and to the answer "Where does the technology come from?" (`tools/facts_content.py`).
 
 - **Fertilizer calculator, savings with footnote (2026-12-24):** the result is now labelled "Possible savings with NutriSen*" / "Mögliche Einsparung mit
   NutriSen*". The footnote below the amount says that these are example calculations and that the savings are possible, depend on individual conditions and
