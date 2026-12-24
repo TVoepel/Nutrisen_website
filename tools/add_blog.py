@@ -5,6 +5,7 @@ Usage: python3 tools/add_blog.py <site root>"""
 import os, re, sys, html, posixpath
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import blog_content as BC
+import blog_md
 import facts_content as FC
 ROOT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else '.')
 if os.path.exists(os.path.join(ROOT, 'blog', 'index.html')): sys.exit('already applied')
@@ -82,7 +83,7 @@ def meta_article(post):
 
 # index
 cards = ''.join('<article class="ns-blog-card"><p class="ns-blog-tag">%s</p><h2><a href="%s/">%s</a></h2><p class="ns-blog-ex">%s</p>%s<a class="ns-blog-more" href="%s/">%s</a></article>'
-                % (E(p['tag']['en']), p['slug'], E(p['title']['en']), E(p['excerpt']['en']), meta(p), p['slug'], E(BC.BLOG['read']['en'])) for p in BC.POSTS)
+                % (E(p['tag']['en']), p['slug'], E(p['title']['en']), E(p['excerpt']['en']), meta(p), p['slug'], E(BC.BLOG['read']['en'])) for p in BC.POSTS if not p.get('draft'))
 index = ('<div class="ns-blog"><header class="ns-blog-hero"><div class="ns-blog-wrap"><p class="ns-blog-eyebrow">%s</p><h1>%s</h1><p class="ns-blog-lead">%s</p></div></header>'
          '<div class="ns-blog-wrap"><div class="ns-blog-grid">%s</div></div></div>') % (E(BC.BLOG['eyebrow']['en']), E(BC.BLOG['title']['en']), E(BC.BLOG['lead']['en']), cards)
 write('blog', build(index, 'blog', 'Blog', BC.BLOG['desc']['en']))
@@ -110,6 +111,8 @@ for p in BC.POSTS:
     if p.get('faq'):
         faq = '<section class="ns-blog-faq"><h2>%s</h2>%s</section>' % (E(BC.BLOG['faq']['en']), ''.join(
             '<div class="ns-blog-q"><h3>%s</h3><p>%s</p></div>' % (E(q['en']), E(a['en'])) for q, a in p['faq']))
+    if p.get('md'):   # text from tools/posts/*.md
+        body = [blog_md.article(p['slug'], 'en', posixpath.relpath(TARGET['@test'], d) + '/', (BC.BLOG['faq']['en'], [(q['en'], a['en']) for q, a in p['faq']]))]; faq = src = ''
     page = ('<div class="ns-blog"><header class="ns-blog-hero"><div class="ns-blog-wrap narrow"><a class="ns-blog-back" href="../">%s</a><p class="ns-blog-tag">%s</p><h1>%s</h1>%s</div></header>'
             '<div class="ns-blog-wrap narrow"><article class="ns-blog-article">%s%s</article></div></div>') % (
             E(BC.BLOG['back']['en']), E(p['tag']['en']), E(p['title']['en']), meta_article(p), ''.join(body), faq + src)

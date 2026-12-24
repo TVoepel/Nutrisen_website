@@ -10,6 +10,7 @@ Usage: python3 tools/i18n.py <site root>"""
 import os, re, sys, html, posixpath
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import i18n_strings as T
+import blog_content as BC, blog_md
 
 ROOT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else '.')
 BASE = 'https://www.nutrisen.eu'
@@ -17,16 +18,16 @@ if 'class="ns-lang"' in open(os.path.join(ROOT, 'index.html'), encoding='utf-8')
     sys.exit('already applied')
 
 SRC = {'home': '', 'medical': 'medical', 'agri': 'agriculture', 'how': 'agriculture/how-does-it-work',
-       'test': 'agriculture/test-your-field', 'cases': 'agriculture/use-cases', 'calc': 'agriculture/calculator', 'blog': 'blog', 'post_prices': 'blog/nutrient-prices-eu-reporting', 'post_jubil': 'blog/jubil-nitrate-method', 'post_bbch': 'blog/bbch-winter-wheat-germany-france', 'post_brightsky': 'blog/dwd-bright-sky-api-farmers', 'post_paper': 'blog/oxygen-scavenger-science-advances', 'lab': 'agriculture/from-lab-to-field', 'facts': 'nutrisen-at-a-glance',
+       'test': 'agriculture/test-your-field', 'cases': 'agriculture/use-cases', 'calc': 'agriculture/calculator', 'blog': 'blog', 'post_prices': 'blog/nutrient-prices-eu-reporting', 'post_jubil': 'blog/jubil-nitrate-method', 'post_bbch': 'blog/bbch-winter-wheat-germany-france', 'post_brightsky': 'blog/dwd-bright-sky-api-farmers', 'post_paper': 'blog/oxygen-scavenger-science-advances', 'post_grapevine': 'blog/grapevine-nitrate-analysis', 'lab': 'agriculture/from-lab-to-field', 'facts': 'nutrisen-at-a-glance',
        'legal': 'impressum', 'privacy': 'datenschutzerklarung'}
 SRC_REV = {v: k for k, v in SRC.items()}
 LANGPATH = {
     ('en', 'home'): '', ('en', 'medical'): 'medical', ('en', 'agri'): 'agriculture',
     ('en', 'how'): 'agriculture/how-does-it-work', ('en', 'test'): 'agriculture/test-your-field',
-    ('en', 'lab'): 'agriculture/from-lab-to-field', ('en', 'cases'): 'agriculture/use-cases', ('en', 'calc'): 'agriculture/calculator', ('en', 'blog'): 'blog', ('en', 'post_prices'): 'blog/nutrient-prices-eu-reporting', ('en', 'post_jubil'): 'blog/jubil-nitrate-method', ('en', 'post_bbch'): 'blog/bbch-winter-wheat-germany-france', ('en', 'post_brightsky'): 'blog/dwd-bright-sky-api-farmers', ('en', 'post_paper'): 'blog/oxygen-scavenger-science-advances', ('en', 'facts'): 'nutrisen-at-a-glance', ('en', 'legal'): 'legal-notice', ('en', 'privacy'): 'privacy-policy',
+    ('en', 'lab'): 'agriculture/from-lab-to-field', ('en', 'cases'): 'agriculture/use-cases', ('en', 'calc'): 'agriculture/calculator', ('en', 'blog'): 'blog', ('en', 'post_prices'): 'blog/nutrient-prices-eu-reporting', ('en', 'post_jubil'): 'blog/jubil-nitrate-method', ('en', 'post_bbch'): 'blog/bbch-winter-wheat-germany-france', ('en', 'post_brightsky'): 'blog/dwd-bright-sky-api-farmers', ('en', 'post_paper'): 'blog/oxygen-scavenger-science-advances', ('en', 'post_grapevine'): 'blog/grapevine-nitrate-analysis', ('en', 'facts'): 'nutrisen-at-a-glance', ('en', 'legal'): 'legal-notice', ('en', 'privacy'): 'privacy-policy',
     ('de', 'home'): 'de', ('de', 'medical'): 'de/medical', ('de', 'agri'): 'de/agriculture',
     ('de', 'how'): 'de/agriculture/how-does-it-work', ('de', 'test'): 'de/agriculture/test-your-field',
-    ('de', 'lab'): 'de/agriculture/from-lab-to-field', ('de', 'cases'): 'de/agriculture/use-cases', ('de', 'calc'): 'de/agriculture/calculator', ('de', 'blog'): 'de/blog', ('de', 'post_prices'): 'de/blog/nutrient-prices-eu-reporting', ('de', 'post_jubil'): 'de/blog/jubil-nitrate-method', ('de', 'post_bbch'): 'de/blog/bbch-winter-wheat-germany-france', ('de', 'post_brightsky'): 'de/blog/dwd-bright-sky-api-farmers', ('de', 'post_paper'): 'de/blog/oxygen-scavenger-science-advances', ('de', 'facts'): 'de/nutrisen-at-a-glance', ('de', 'legal'): 'impressum', ('de', 'privacy'): 'datenschutzerklarung',
+    ('de', 'lab'): 'de/agriculture/from-lab-to-field', ('de', 'cases'): 'de/agriculture/use-cases', ('de', 'calc'): 'de/agriculture/calculator', ('de', 'blog'): 'de/blog', ('de', 'post_prices'): 'de/blog/nutrient-prices-eu-reporting', ('de', 'post_jubil'): 'de/blog/jubil-nitrate-method', ('de', 'post_bbch'): 'de/blog/bbch-winter-wheat-germany-france', ('de', 'post_brightsky'): 'de/blog/dwd-bright-sky-api-farmers', ('de', 'post_paper'): 'de/blog/oxygen-scavenger-science-advances', ('de', 'post_grapevine'): 'de/blog/grapevine-nitrate-analysis', ('de', 'facts'): 'de/nutrisen-at-a-glance', ('de', 'legal'): 'impressum', ('de', 'privacy'): 'datenschutzerklarung',
 }
 def lp(lang, key):  # pages without a German version link to the English page
     return LANGPATH.get((lang, key)) if (lang, key) in LANGPATH else LANGPATH[('en', key)]
@@ -154,7 +155,10 @@ for key, p in SRC.items():
     if ('de', key) in LANGPATH:
         d = LANGPATH[('de', key)]
         t = rebase(s, p, d, 'de')
+        md = next((x for x in BC.POSTS if x['key'] == key and x.get('md')), None)   # German text from tools/posts/*.de.md
+        if md: t = re.sub(r'(<article class="ns-blog-article">).*?(</article>)', r'\1<!--ns-md-->\2', t, flags=re.S)
         t = translate(t, T.DE, T.KEEP, 'de:' + key)
+        if md: t = t.replace('<!--ns-md-->', blog_md.article(md['slug'], 'de', rel(lp('de', 'test'), d) + '/', (BC.BLOG['faq']['de'], [(q['de'], a['de']) for q, a in md['faq']])))
         for a, b in T.LINKS_DE.items(): t = t.replace('href="%s"' % a, 'href="%s"' % b)   # external pages with a German version
         t = set_title(t, T.TITLE_DE[key]); t = map_desc(t, T.DESC_DE, 'de:' + key)
         t = decorate(t, key, 'de', d)

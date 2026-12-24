@@ -52,6 +52,14 @@ The page `/the-npknowledge/` (placeholder text, not linked anywhere) was removed
 
 ## Changes beyond the mirror
 
+- **Blog post "Nitrate analysis in grapevines" / "Nitratanalyse bei Weinreben" (2026-12-24, under review):** `/blog/grapevine-nitrate-analysis/` and
+  `/de/blog/grapevine-nitrate-analysis/`. The text lives in `tools/posts/*.md` and goes to the page word for word; `tools/blog_md.py` builds both pages
+  (citations link to the numbered references, the last sentence before the references is the button to the contact form, the table becomes a list on phones).
+  The FAQ is in `tools/blog_content.py` and only repeats what the article says. While `draft=True` is set there, the pages are online but not listed: no card in
+  the blog overview, not in `sitemap.xml` or `llms.txt`, and `noindex`. To publish, remove `draft=True`, then run `blog_md.py`, `reader_mode.py`, `seo.py` and
+  `cachebust.py`. To change the text, edit the `.md` files and run the same four scripts.
+- **Blog posts, blue box (2026-12-24):** its heading was blue on blue and therefore invisible in all posts since the design rollout; it is white again. Readers now
+  also show this box.
 - **Reader mode on every page (2026-12-24):** browsers now offer their reader view on all 34 pages, also on short ones. Every page calls itself an article
   (`og:type`, `tools/seo.py`), and the `<article>` in `<main>` carries the publisher class `instapaper_body` ("this is the whole text"). `tools/reader_mode.py`
   also makes sure that the content survives the readers' clean-up: button rows, figures and list entries are paragraphs, source lists and fact rows have no

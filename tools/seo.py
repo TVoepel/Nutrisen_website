@@ -63,6 +63,7 @@ T = {
        'How the BBCH scale guides nitrogen in winter wheat, how Germany and France split the doses, and where the JUBIL® stem-juice nitrate test fits in.'),
   'blog/dwd-bright-sky-api-farmers': ('DWD Bright Sky API: free weather data for farmers | NutriSen',
        'Bright Sky offers the open weather data of the German weather service as a free API. Four uses for farmers with references, and its limits.'),
+  'blog/grapevine-nitrate-analysis': ('Nitrate analysis in grapevines | NutriSen', None),
   'nutrisen-at-a-glance': ('NutriSen at a glance: facts, team, and products', None),
   'blog/oxygen-scavenger-science-advances': ('Science Advances: oxygen scavenger for biosensors | NutriSen',
        'New paper in Science Advances: an enzymatic oxygen scavenger lifts the accuracy of oxidase-based biosensors for glucose, lactate, and creatinine to 99%.'),
@@ -93,6 +94,7 @@ T = {
   'blog/dwd-bright-sky-api-farmers': ('DWD Bright Sky API: Wetterdaten für Landwirte | NutriSen',
        'Bright Sky bietet die offenen Wetterdaten des Deutschen Wetterdienstes als kostenlose API. Vier Einsatzmöglichkeiten für Landwirte mit Belegen und die Grenzen.'),
   'nutrisen-at-a-glance': ('NutriSen auf einen Blick: Fakten, Team, Produkte', None),
+  'blog/grapevine-nitrate-analysis': ('Nitratanalyse bei Weinreben | NutriSen', None),
   'blog/oxygen-scavenger-science-advances': ('Science Advances: Sauerstofffänger für Biosensoren | NutriSen',
        'Neues Paper in Science Advances: Ein enzymatischer Sauerstofffänger hebt die Genauigkeit Oxidase-basierter Biosensoren für Glukose, Laktat und Kreatinin auf 99 %.'),
   'impressum': ('NutriSen GmbH Impressum',
@@ -112,6 +114,7 @@ CRUMB = {  # last or intermediate crumb name by English key
         'impressum': 'Impressum', 'datenschutzerklarung': 'Datenschutzerklärung', 'nutrisen-at-a-glance': 'Auf einen Blick', '': 'Start'},
 }
 
+DRAFTS = {'blog/' + p['slug'] for p in BC.POSTS if p.get('draft')}   # posts under review: online, but not listed and not indexed
 INFO = []
 def rd(p): return open(p, encoding='utf-8').read()
 def esc(s): return html.escape(s, quote=True)
@@ -209,7 +212,7 @@ def process(f, d):
     other = 'en_US' if lang == 'de' else 'de_DE'
     og = [
         ('name', 'description', desc),
-        ('name', 'robots', 'index,follow,max-image-preview:large'),
+        ('name', 'robots', 'noindex,nofollow' if key in DRAFTS else 'index,follow,max-image-preview:large'),
         ('property', 'og:type', 'article'),  # on every page: browsers then offer their reader view (see reader_mode.py)
         ('property', 'og:site_name', 'NutriSen'),
         ('property', 'og:locale', LOCALE[lang]),
@@ -256,7 +259,7 @@ def lastmod(f):
 def sitemap(done):
     rows = []
     for f, d in done:
-        if d in NOSITEMAP or d.rstrip('/') in NOSITEMAP: continue
+        if d in NOSITEMAP or d.rstrip('/') in NOSITEMAP or key_lang(d)[0] in DRAFTS: continue
         t = rd(f)
         alts = re.findall(r'<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"', t)
         loc = url(d)
@@ -286,7 +289,7 @@ def llms(done):
     groups = [('Company', ['nutrisen-at-a-glance', 'agriculture/from-lab-to-field']),
               ('Agriculture', ['agriculture', 'agriculture/how-does-it-work', 'agriculture/use-cases', 'agriculture/calculator', 'agriculture/test-your-field']),
               ('Medical', ['medical']),
-              ('Articles', ['blog'] + [p['key'] and 'blog/' + p['slug'] for p in BC.POSTS])]
+              ('Articles', ['blog'] + [p['key'] and 'blog/' + p['slug'] for p in BC.POSTS if not p.get('draft')])]
     out = ['# NutriSen', '',
            '> NutriSen GmbH, based in Straubing, Germany, develops electrochemical biosensors. In agriculture, a biosensor that measures nitrate '
            'in plant sap directly in the field and a fertilization platform help farmers fertilize by need. The same biosensor platform is '

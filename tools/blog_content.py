@@ -2,6 +2,10 @@
 """Blog posts (English + German). Every factual statement is taken from the sources listed with the post:
 European Commission, Eurostat, EU Agri-food data portal, ARVALIS (JUBIL), Justes et al. 1994."""
 
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import blog_md
+
 def T(en, de): return {'en': en, 'de': de}
 
 DATE = '2026-11-01'
@@ -401,6 +405,31 @@ POSTS = [
    ('https://api.crossref.org/works/10.1126/sciadv.adw6133', T('Crossref record of the paper (authors, affiliations, abstract)', 'Crossref-Eintrag des Papers (Autoren, Institutionen, Zusammenfassung)')),
   ],
  },
+ # text: tools/posts/grapevine-nitrate-analysis.en.md and .de.md (by NutriSen, word for word). The FAQ only repeats what the article says.
+ blog_md.post('grapevine-nitrate-analysis', key='post_grapevine',
+  draft=True,   # for review: page is online, but not in the blog overview, the sitemap and llms.txt, and search engines skip it. Remove to publish
+  date='2026-12-24', date_txt=T('December 24, 2026', '24. Dezember 2026'),
+  tag=T('Plant nutrition', 'Pflanzenernährung'),
+  faq=[
+   (T('When should I measure nitrate in petiole sap?', 'Wann sollte ich Nitrat im Blattstielsaft messen?'),
+    T('Full bloom is the most common reference point. Always sample at the same growth stage and the same time of day, so that you can compare your readings from year to year.',
+      'Die Vollblüte ist der üblichste Bezugspunkt. Nehmen Sie die Proben immer im gleichen Entwicklungsstadium und zur gleichen Uhrzeit, damit sich Ihre Werte von Jahr zu Jahr vergleichen lassen.')),
+   (T('How many petioles do I need for one sample?', 'Wie viele Blattstiele brauche ich für eine Probe?'),
+    T('Recommendations run from 10 to 15 petioles for a quick check to 60 to 80 for a block. In the Sultana study it was at least 200. More petioles give a steadier average.',
+      'Die Empfehlungen reichen von 10 bis 15 Blattstielen für den schnellen Check bis zu 60 bis 80 pro Anlage. In der Sultana-Studie waren es mindestens 200. Mehr Blattstiele ergeben einen stabileren Mittelwert.')),
+   (T('Which nitrate value is right for my vines?', 'Welcher Nitratwert ist für meine Reben richtig?'),
+    T("No single value fits every vineyard. Published thresholds apply to one variety and one type of sample and don't transfer easily. The most useful reference is your own vineyard, measured the same way every year.",
+      'Einen Wert, der für jeden Weinberg passt, gibt es nicht. Veröffentlichte Richtwerte gelten für eine Sorte und eine Probenart und lassen sich nicht einfach übertragen. Der beste Maßstab ist der eigene Weinberg, jedes Jahr auf dieselbe Weise gemessen.')),
+   (T('My test shows nitrate, but the studies report nitrate-N. How do I compare them?', 'Mein Test zeigt Nitrat, die Studien nennen Nitrat-N. Wie vergleiche ich beides?'),
+    T('1 mg of nitrate-N equals 4.43 mg of nitrate. The last column of the table shows the converted, rounded values. Use the column that matches the unit on your test.',
+      '1 mg Nitrat-N entspricht 4,43 mg Nitrat. Die letzte Spalte der Tabelle zeigt die umgerechneten, gerundeten Werte. Nutzen Sie die Spalte, die zur Einheit Ihres Tests passt.')),
+   (T('The reading is low. Should I apply nitrogen right away?', 'Der Messwert ist niedrig. Sollte ich sofort düngen?'),
+    T('Not right away. First check water supply and roots as well as cover-crop competition, and confirm the result with a laboratory analysis. Large nitrogen applications during bloom are not recommended because they may reduce fruit set.',
+      'Nicht sofort. Prüfen Sie zuerst Wasserversorgung, Wurzeln und Konkurrenz durch die Begrünung und sichern Sie den Befund im Labor ab. Von hohen Stickstoffgaben während der Blüte wird abgeraten, weil sie den Fruchtansatz mindern können.')),
+   (T('Does the sap test replace a soil test?', 'Ersetzt der Safttest die Bodenprobe?'),
+    T("No. A soil test shows what is available in the ground, and the sap shows how much nitrate the vine is carrying at that moment. Ohio State University recommends combining petiole analysis and soil testing. A sap test also doesn't replace the requirement calculation your local rules may demand.",
+      'Nein. Eine Bodenprobe zeigt, was im Boden verfügbar ist, der Saft zeigt, wie viel Nitrat die Rebe in diesem Moment führt. Die Ohio State University empfiehlt, Blattstielanalyse und Bodenprobe zu kombinieren. Auch eine vorgeschriebene Düngebedarfsermittlung ersetzt der Safttest nicht.')),
+  ]),
 ]
 
 import re as _re
@@ -414,7 +443,7 @@ def words(post, lang):
     return len(_re.findall(r"\S+", ' '.join(parts)))
 
 def minutes(post):
-    return max(1, round(words(post, 'en') / WPM))
+    return post.get('minutes') or max(1, round(words(post, 'en') / WPM))
 
 def de_pairs():
     """EN text -> DE text for every string of the blog (used by tools/i18n_strings.py)."""

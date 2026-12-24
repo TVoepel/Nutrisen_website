@@ -165,6 +165,7 @@ body{background:var(--ds-surface);color:var(--ds-ink)}
 .ns-blog-article{padding:0;border-radius:0;background:none;box-shadow:none;color:var(--ds-ink)}
 .ns-blog-article .ns-blog-intro{color:var(--ds-ink);font-weight:400}
 .ns-blog-article h2{color:var(--ds-heading);line-height:1.1}
+.ns-blog-article .ns-blog-cta h2{color:var(--ds-on-brand)}   /* the rule above made it blue on blue */
 .ns-blog-article a{color:var(--ds-brand-blue)}
 .ns-blog-link{border-left:0;border-radius:var(--ds-radius-md);background:var(--ds-surface-tint)}
 .ns-blog-cta{padding:clamp(22px,3vw,34px)}
@@ -274,3 +275,25 @@ tr:has(.ns-uc-pos .ns-uc-fill) .ns-uc-eco{color:var(--ds-heading)}
 @media(max-width:620px){.ns-facts{grid-template-columns:1fr}.ns-facts>dt{padding:14px 0 0;border-bottom:0}.ns-facts>dd{padding-top:2px}}
 .ns-blog-article .ns-src-head{margin:2.2em 0 .6em;padding-top:1.2em;border-top:1px solid var(--ds-rule);font-size:18px;color:var(--ds-heading)}
 .ns-src li{font-size:15px;line-height:1.55;margin-bottom:.5em;overflow-wrap:anywhere;color:var(--ds-ink)}
+
+/* ---------- Posts written as Markdown (tools/blog_md.py): citation links, comparison table, numbered references ---------- */
+.ns-blog-article .ns-cite{white-space:nowrap;text-decoration:none}
+.ns-blog-article .ns-cite:hover,.ns-blog-article .ns-cite:focus-visible{text-decoration:underline}
+.ns-src li[id]{scroll-margin-top:24px}
+.ns-src li:target{background:var(--ds-surface-tint);box-shadow:0 0 0 8px var(--ds-surface-tint);border-radius:2px}
+.ns-blog-table{width:100%;margin:.2em 0 1.6em;border-collapse:collapse;font-size:15px;line-height:1.45}
+.ns-nw,.ns-blog-table .num{white-space:nowrap}
+.ns-blog-table th,.ns-blog-table td{padding:14px 16px 14px 0;border-bottom:1px solid var(--ds-rule);text-align:left;vertical-align:top;font-weight:400;color:var(--ds-ink)}
+.ns-blog-table thead th{padding-top:0;font-size:15px;vertical-align:bottom}
+.ns-blog-table tbody th{width:10.7em;font-weight:700;color:var(--ds-heading)}
+.ns-blog-table th:last-child,.ns-blog-table td:last-child{padding-right:0}
+@media (max-width:760px){
+  .ns-blog-table thead{position:absolute;left:-9999px}
+  .ns-blog-table{font-size:16px}
+  .ns-blog-table .num{white-space:normal}
+  .ns-blog-table,.ns-blog-table tbody,.ns-blog-table tr,.ns-blog-table tbody th,.ns-blog-table td{display:block;width:100%}
+  .ns-blog-table tr{padding:16px 0;border-bottom:1px solid var(--ds-rule)}
+  .ns-blog-table th,.ns-blog-table td{padding:0;border:0}
+  .ns-blog-table td{display:grid;grid-template-columns:minmax(0,11em) 1fr;gap:0 12px;margin-top:6px}
+  .ns-blog-table td::before{content:attr(data-label)}
+}
