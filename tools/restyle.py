@@ -154,18 +154,30 @@ def about():
     items = [('2017', 'First, the science', [S('The enzyme we needed'), S('So we had to create'), 'And we nailed it, supported by the Redox Shields Project.'], '1e520f10', 'Researchers working in the lab', links[0]),
              ('2018', 'PoC LiveSEN', [S('As part of the ERC'), None], '07f8e945', 'Handheld sensor device in a field', links[1]),
              ('2020', 'PoC eConfidence', [S('The EU-funded eCONFIDENCE')], '1f1b9e3c', 'Multisensory test strips', links[2]),
-             ('2021', 'EXIST Research Transfer', [S('After publishing outstanding'), S('Within EXIST')], 'a9d2abf3', 'Hand in a blue glove holding a wheat plant', links[3])]
-    FUND = {'2017': ('715900', 'REDOX SHIELDS'), '2018': ('790155', 'LiveSEN')}   # CORDIS: ERC-2016-STG and ERC-2017-PoC
+             ('2021', 'EXIST Research Transfer', [S('After publishing outstanding'), S('Within EXIST')], 'a9d2abf3', 'Hand in a blue glove holding a wheat plant', links[3]),
+             ('2023–2026', 'EIC Transition LiveSen-MAP', [S('LiveSen-MAP was the first'), S('The project combined test strips'), S('In 2023 we founded NutriSen')], 'assets/about-livesen-map',
+              'Handheld reader showing a nitrate result', 'https://cordis.europa.eu/article/id/467880-smarter-fertilisation-one-crop-at-a-time')]
+    items[0] = items[0][:5] + ('https://cordis.europa.eu/project/id/715900',)   # the old page linked the German CORDIS page here; i18n.py sets it on the German page
+    ERC, EIC = 'European Research Council (ERC) under Horizon 2020', 'European Innovation Council (EIC) under Horizon Europe'
+    FUND = {'2017': ('715900', 'REDOX SHIELDS', ERC), '2018': ('790155', 'LiveSEN', ERC), '2023–2026': ('101112868', 'LiveSen-MAP', EIC)}   # CORDIS: ERC-2016-STG, ERC-2017-PoC, EIC Transition Open 2022
+    TUM = 'https://www.tum.de/en/news-and-events/all-news/press-releases/details/'   # the German addresses are in i18n_strings.LINKS_DE
     out = ''
     for y, title, paras, iid, alt, href in items:
         ps = ''.join('<p>%s</p>' % E(x) for x in paras if x)
-        if y in FUND:   # EU funding note with the CORDIS record of the project (ERC grants under Horizon 2020)
-            gid, pname = FUND[y]
+        if y in FUND:   # EU funding note with the CORDIS record of the project
+            gid, pname, funder = FUND[y]
             ps += '<p class="nb-funding">%s <a href="https://cordis.europa.eu/project/id/%s" target="_blank" rel="noopener">%s</a></p>' % (
-                E('Funded by the European Research Council (ERC) under Horizon 2020, grant agreement No %s.' % gid), gid, E('View %s on CORDIS' % pname))
+                E('Funded by the %s, grant agreement No %s.' % (funder, gid)), gid, E('View %s on CORDIS' % pname))
         if y == '2018': ps += '<p class="nb-credit">%s</p>' % E('Foto: Food Hub NRW')
+        if y == '2023–2026':
+            ps += '<p class="nb-funding">%s %s</p>' % (E('TUM press releases:'), ' · '.join('<a href="%s" target="_blank" rel="noopener">%s</a>' % (TUM + u, E(d)) for u, d in (
+                ('duengen-20-einfach-praezise-und-digital', 'July 2023'), ('smart-fertilization-with-biosensor-strips', 'May 2025'))))
+        size = '(max-width:860px) 90vw, 440px'
+        if iid.startswith('assets/'):   # own photo, square crop in two sizes
+            a = posixpath.relpath(iid, p); img = '<img src="%s-800.webp" srcset="%s-480.webp 480w,%s-800.webp 800w" sizes="%s" alt="%s" decoding="async">' % (a, a, a, size, A(alt))
+        else: img = IMG(t, iid, alt, size)
         out += '<article class="nb-tl-item"><div><span class="nb-year">%s</span><h2>%s</h2>%s<a class="nb-btn nb-btn--blue" href="%s" target="_blank" rel="noopener">%s</a></div><div class="nb-tl-media">%s</div></article>' % (
-            y, E(title), ps, A(href), E('Learn more'), IMG(t, iid, alt, '(max-width:860px) 90vw, 440px'))
+            y, E(title), ps, A(href), E('Learn more'), img)
     body = hero(t, p, None, 'NutriSen', E('About us'), sm=True) + sec('<div class="nb-tl" style="margin-top:calc(-1 * clamp(28px,4vw,48px));position:relative">%s</div>' % out, 'nb-section--tl')
     wr(p, put(t, p, body))
 

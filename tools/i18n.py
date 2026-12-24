@@ -140,7 +140,10 @@ for key, p in SRC.items():
         t = translate(t, T.EN_LEGAL, T.KEEP_LEGAL, 'en-legal:' + key)
         t = set_title(t, T.TITLE_EN_LEGAL[key])
         note = T.LEGAL_NOTE_EN if key == 'legal' else T.LEGAL_NOTE_EN_PRIVACY
-        t = t.replace('<!--ns-legal-note-->', '<p class="nb-legal-note">%s</p>' % html.escape(note), 1)
+        note = html.escape(note)
+        if key == 'legal':   # the binding German version is one click away
+            note = note.replace('(Impressum)', '(<a href="%s/" lang="de" hreflang="de">Impressum</a>)' % rel(lp('de', key), LANGPATH[('en', key)]))
+        t = t.replace('<!--ns-legal-note-->', '<p class="nb-legal-note">%s</p>' % note, 1)
         t = decorate(t, key, 'en', LANGPATH[('en', key)])
         write(LANGPATH[('en', key)], t)
         continue
@@ -153,6 +156,7 @@ for key, p in SRC.items():
         d = LANGPATH[('de', key)]
         t = rebase(s, p, d, 'de')
         t = translate(t, T.DE, T.KEEP, 'de:' + key)
+        for a, b in T.LINKS_DE.items(): t = t.replace('href="%s"' % a, 'href="%s"' % b)   # external pages with a German version
         t = set_title(t, T.TITLE_DE[key]); t = map_desc(t, T.DESC_DE, 'de:' + key)
         t = decorate(t, key, 'de', d)
         write(d, t)

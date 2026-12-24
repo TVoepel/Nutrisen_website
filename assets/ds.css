@@ -122,9 +122,9 @@ body{background:var(--ds-surface);color:var(--ds-ink)}
 /* about us timeline */
 .nb-tl-item{border-radius:var(--ds-radius-lg);background:var(--ds-surface-tint);box-shadow:none}
 .nb-year{background:var(--ds-brand-blue);font-weight:700}
-.nb-tl-item h2{color:var(--ds-heading);font-size:clamp(26px,2.8vw,38px);line-height:1.05}
+.nb-tl-item h2{color:var(--ds-heading);font-size:clamp(26px,2.8vw,38px);line-height:1.05;text-wrap:balance}
 .nb-tl-item p,.nb-tl-item .nb-funding,.nb-tl-item .nb-credit{color:var(--ds-ink)}
-.nb-tl-item .nb-funding a{color:var(--ds-brand-blue)}
+.nb-tl-item .nb-funding a{display:inline-block;color:var(--ds-brand-blue)}
 .nb-tl-media img{border-radius:var(--ds-radius-md)}
 
 /* awards and team */
@@ -150,6 +150,7 @@ body{background:var(--ds-surface);color:var(--ds-ink)}
 .nb-doc h3,.nb-doc dt{color:var(--ds-green-text)}
 .nb-doc p{color:var(--ds-ink)}
 .nb-doc .nb-legal-note{border-left:0;border-radius:var(--ds-radius-md);background:var(--ds-surface-tint)}
+.nb-doc .nb-legal-note a{color:var(--ds-brand-blue);font-weight:700;text-underline-offset:2px}
 
 /* ---------- blog and "at a glance" ---------- */
 .ns-blog-eyebrow,.ns-blog-tag{color:var(--ds-eyebrow)}

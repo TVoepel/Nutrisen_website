@@ -52,6 +52,13 @@ The page `/the-npknowledge/` (placeholder text, not linked anywhere) was removed
 
 ## Changes beyond the mirror
 
+- **About us, LiveSen-MAP (2026-12-24):** new timeline entry "2023–2026, EIC Transition LiveSen-MAP" in both languages. Facts only from CORDIS (project
+  101112868, 1 June 2023 to 31 May 2026, coordinator TUM; article 467880) and the TUM press releases of 20 July 2023 and 27 May 2025. Built by `about()` in
+  `tools/restyle.py`; the German addresses of the external pages are in `LINKS_DE` in `tools/i18n_strings.py`. The photo
+  (`assets/about-livesen-map-480|800.webp`) is a square crop of the reader photo from "How does it work". The English REDOX SHIELDS button now opens the
+  English CORDIS page instead of the German one.
+- **Legal notice (2026-12-24):** the note on the English page links to the binding German Impressum.
+
 - **Fertilizer calculator, savings with footnote (2026-12-24):** the result is now labelled "Possible savings with NutriSen*" / "Mögliche Einsparung mit
   NutriSen*". The footnote below the amount says that these are example calculations and that the savings are possible, depend on individual conditions and
   cannot be guaranteed. If the NutriSen side is more expensive, the label is "Extra cost" / "Mehrkosten" and the footnote about savings is hidden. Texts in
@@ -334,4 +341,4 @@ python3 tools/build.py /tmp/nutrisen-work /tmp/nutrisen-out
 Then copy the contents of the output directory over this repository and run, in this order (needs `pip install pillow` and Node.js):
 `prune.py`, `apply_home_split.py`, `add_usecases.py`, `add_calculator.py`, `add_fertilizer_calc.py`, `add_blog.py`, `restyle.py`, `i18n.py`, `optimize.py`, `contact_form.py`, `add_about_nav.py`, `seo.py`, `semantic.py`, `apply_design_system.py`, `how_it_works.py`, `reader_mode.py`, `cachebust.py` (all in `tools/`, each as
 `python3 tools/<name>.py .`). Copy the new files into a fresh `assets/` first: `home-split.css`, `lang.css`,
-`usecases.css`, `calc.css`, `calc.js`, `fcalc.css`, `fcalc.js`, `fertilizer-prices.json`, `nutrisen-logo.webp`, `blog.css`, `brand.css`, `og-en.jpg`, `og-de.jpg`, `ds-home.css`, `how.css`, `how-*.webp`, `team-bench-*.webp` and the folder `fonts/`. `i18n.py` refuses to run twice on the same files.
+`usecases.css`, `calc.css`, `calc.js`, `fcalc.css`, `fcalc.js`, `fertilizer-prices.json`, `nutrisen-logo.webp`, `blog.css`, `brand.css`, `og-en.jpg`, `og-de.jpg`, `ds-home.css`, `how.css`, `how-*.webp`, `about-livesen-map-*.webp`, `team-bench-*.webp` and the folder `fonts/`. `i18n.py` refuses to run twice on the same files.

@@ -62,7 +62,7 @@ KEEP = {
     '10 ha', '100 ha', '.',
     '1 · Bayern', '2 · Bayern', '3 · Bayern', '4 · Niedersachsen', '5 · Bayern', 'KWS Emerick', 'Kometus', 'KWS Carusum', 'Spectral',
     'Tobias Vöpel', 'Débora Moretti', 'Alaa Oughli', 'Nicolas Plumeré', 'co-CEO', 'CTO', 'CSO',
-    'Lactate', 'Name', 'PoC LiveSEN', 'PoC eConfidence', 'EXIST Research Transfer', 'info@nutrisen.eu',
+    'Lactate', 'Name', 'PoC LiveSEN', 'PoC eConfidence', 'EXIST Research Transfer', 'EIC Transition LiveSen-MAP', 'info@nutrisen.eu',
     'Bio-Security, Bönen.', 'Forum Moderne Landwirtschaft, Berlin.', 'Plan B Competition, Straubing.',
     'Foto: Food Hub NRW', '(TRL 5)', '(TRL 4)', '(TRL 2)', 'TRL', 'Telefon:',
 }
@@ -318,7 +318,31 @@ DE.update({
         'Wir suchen Partnerbetriebe in Bayern und messen den Nitratstatus Ihrer Pflanzen kostenlos.',
     'Within EXIST, the sensor has achieved TRL 6, ready to be tested by first clients.':
         'Im Rahmen von EXIST hat der Sensor TRL 6 erreicht und kann von ersten Kunden getestet werden.',
+    'LiveSen-MAP was the first EIC Transition project of the Technical University of Munich (TUM). It was led by the professorship of our CSO Nicolas Plumeré and coordinated by our co-CEO Tobias Vöpel.':
+        'LiveSen-MAP war das erste EIC-Transition-Projekt der Technischen Universität München (TUM). Geleitet hat es die Professur unseres CSO Nicolas Plumeré, koordiniert unser Co-CEO Tobias Vöpel.',
+    'The project combined test strips for nitrate and phosphate with satellite images: the images divide a field into zones, and each zone gets its own fertilization recommendation. Farmers in Germany, Croatia, Hungary and Serbia tested thousands of strips.':
+        'Das Projekt hat Teststreifen für Nitrat und Phosphat mit Satellitenbildern verbunden: Die Bilder teilen ein Feld in Zonen, und jede Zone erhält eine eigene Düngeempfehlung. Landwirte in Deutschland, Kroatien, Ungarn und Serbien haben Tausende Teststreifen erprobt.',
+    'In 2023 we founded NutriSen to put this technology into practice.':
+        'Im Jahr 2023 haben wir NutriSen gegründet, um diese Technologie in die Praxis zu bringen.',
+    'Funded by the European Innovation Council (EIC) under Horizon Europe, grant agreement No 101112868.':
+        'Gefördert vom Europäischen Innovationsrat (EIC) im Programm Horizont Europa, Finanzhilfevereinbarung Nr. 101112868.',
+    'View LiveSen-MAP on CORDIS': 'LiveSen-MAP bei CORDIS ansehen',
+    'TUM press releases:': 'Pressemitteilungen der TUM:', 'July 2023': 'Juli 2023', 'May 2025': 'Mai 2025',
+    'Handheld reader showing a nitrate result': 'Messgerät mit einem Nitrat-Ergebnis',
 })
+
+# ---------------------------------------------------------------- external pages that have their own German address (German pages only)
+LINKS_DE = {
+    'https://cordis.europa.eu/project/id/715900': 'https://cordis.europa.eu/project/id/715900/de',
+    'https://cordis.europa.eu/project/id/101112868':
+        'https://cordis.europa.eu/project/id/101112868/de',
+    'https://cordis.europa.eu/article/id/467880-smarter-fertilisation-one-crop-at-a-time':
+        'https://cordis.europa.eu/article/id/467880-smarter-fertilisation-one-crop-at-a-time/de',
+    'https://www.tum.de/en/news-and-events/all-news/press-releases/details/duengen-20-einfach-praezise-und-digital':
+        'https://www.tum.de/aktuelles/alle-meldungen/pressemitteilungen/details/duengen-20-einfach-praezise-und-digital',
+    'https://www.tum.de/en/news-and-events/all-news/press-releases/details/smart-fertilization-with-biosensor-strips':
+        'https://www.tum.de/aktuelles/alle-meldungen/pressemitteilungen/details/smartes-duengen-mit-biosensorstreifen',
+}
 
 # ---------------------------------------------------------------- German legal pages -> English
 LEGAL_NOTE_EN = ('This English version is a courtesy translation. Only the German version '
