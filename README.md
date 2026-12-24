@@ -52,6 +52,12 @@ The page `/the-npknowledge/` (placeholder text, not linked anywhere) was removed
 
 ## Changes beyond the mirror
 
+- **Reader mode on every page (2026-12-24):** browsers now offer their reader view on all 34 pages, also on short ones. Every page calls itself an article
+  (`og:type`, `tools/seo.py`), and the `<article>` in `<main>` carries the publisher class `instapaper_body` ("this is the whole text"). `tools/reader_mode.py`
+  also makes sure that the content survives the readers' clean-up: button rows, figures and list entries are paragraphs, source lists and fact rows have no
+  wrapper box, the savings slider sits in its own form, and words that only the styles kept apart have a space between them. The look is unchanged (compared
+  picture by picture at 1440, 820 and 390 px).
+
 - **US English (2026-12-24):** all English pages use American English: spelling, serial comma, dates ("November 10, 2026"), the euro sign before the amount,
   percent without a space, "metric ton", `lang="en-US"` and `inLanguage: en-US`. Units stay metric. Official names and source titles keep their own spelling
   (e.g. "Fertilisers Market Observatory"). Both calculators format numbers and dates the same way (`assets/calc.js`, `assets/fcalc.js`); the German output is

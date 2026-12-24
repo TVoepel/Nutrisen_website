@@ -210,7 +210,7 @@ def process(f, d):
     og = [
         ('name', 'description', desc),
         ('name', 'robots', 'index,follow,max-image-preview:large'),
-        ('property', 'og:type', 'article' if post else 'website'),
+        ('property', 'og:type', 'article'),  # on every page: browsers then offer their reader view (see reader_mode.py)
         ('property', 'og:site_name', 'NutriSen'),
         ('property', 'og:locale', LOCALE[lang]),
         ('property', 'og:locale:alternate', other),

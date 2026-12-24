@@ -258,3 +258,19 @@ tr:has(.ns-uc-pos .ns-uc-fill) .ns-uc-eco{color:var(--ds-heading)}
 @media (max-width:560px){.nb-grid:has(.nb-mol){grid-template-columns:1fr}}
 /* practice cases: one figure per row on very narrow phones (two columns were wider than the screen) */
 @media (max-width:380px){.ns-uc-kpis{grid-template-columns:1fr}}
+/* reader mode: button rows, chips, figures and list entries are paragraphs, sources and facts have no wrapper box (tools/reader_mode.py). Same look as before */
+#main p.nb-actions,#main p.nb-chips,#main p.nb-stat,#main p.ns-cta,#main p.ns-uc-actions,#main p.ns-calc-row{margin:0;font-size:inherit;line-height:inherit;color:inherit;opacity:1}
+#main p.nb-actions{margin-top:30px}
+#main .nb-card p.nb-actions{margin-top:0}
+#main p.nb-chips{margin-top:auto}
+#main p.ns-uc-actions{max-width:none}
+#main p.ns-fc-rr{margin:0;line-height:inherit;color:inherit}
+#main p.ns-fc-rr.t{margin-top:6px}
+#main :is(.ns-stats,.ns-uc-kpis,.hw-tl-list) li>p{margin:0;max-width:none;font:inherit;color:inherit;opacity:1}
+.ns-calc-form{margin:0;padding:0}
+.ns-facts{display:grid;grid-template-columns:minmax(144px,224px) 1fr}
+.ns-facts>dt,.ns-facts>dd{padding:14px 0;border-bottom:1px solid var(--ds-rule)}
+.ns-facts>dt{padding-right:24px}
+@media(max-width:620px){.ns-facts{grid-template-columns:1fr}.ns-facts>dt{padding:14px 0 0;border-bottom:0}.ns-facts>dd{padding-top:2px}}
+.ns-blog-article .ns-src-head{margin:2.2em 0 .6em;padding-top:1.2em;border-top:1px solid var(--ds-rule);font-size:18px;color:var(--ds-heading)}
+.ns-src li{font-size:15px;line-height:1.55;margin-bottom:.5em;overflow-wrap:anywhere;color:var(--ds-ink)}
