@@ -56,6 +56,7 @@
 .ns-fc-sv h2{margin:0 0 6px;font-size:18px;font-weight:600;color:inherit}
 .ns-fc-sv b{display:block;font-size:clamp(30px,5vw,46px);line-height:1.1;font-weight:700}
 .ns-fc-sv span{display:block;margin-top:4px;font-size:15px}
+.ns-fc-fn{max-width:640px;margin:16px auto 0;font-size:14px;line-height:1.5;text-wrap:pretty}
 .ns-fc-dt{width:100%;border-collapse:collapse;font-size:14px}
 .ns-fc-dt th,.ns-fc-dt td{padding:10px;text-align:left;border-bottom:1px solid #e1e4ea;vertical-align:top}
 .ns-fc-dt th{background:#f1f3f5;font-weight:600;color:#4a5160}

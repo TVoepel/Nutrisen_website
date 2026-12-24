@@ -52,6 +52,10 @@ The page `/the-npknowledge/` (placeholder text, not linked anywhere) was removed
 
 ## Changes beyond the mirror
 
+- **Fertilizer calculator, savings with footnote (2026-12-24):** the result is now labelled "Possible savings with NutriSen*" / "Mögliche Einsparung mit
+  NutriSen*". The footnote below the amount says that these are example calculations and that the savings are possible, depend on individual conditions and
+  cannot be guaranteed. Texts in `assets/fcalc.js` (`sav`, `fn`), style `.ns-fc-fn` in `assets/fcalc.css`.
+
 - **"How does it work" / "So funktioniert es" rebuilt from the pitch decks (2026-12-24):** the six cards with old app mock-ups are replaced by: headline with
   the validated nutrients, five steps with photos, comparison with the lab, three app screens (app in testing, launch expected in 2027, works without
   internet), season timeline for winter wheat, what you need, what it brings. The blue band with the team photo stays. No technical details of the test strip.
