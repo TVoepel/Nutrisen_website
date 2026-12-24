@@ -90,7 +90,7 @@ def medical():
 # ================================================================ AGRICULTURE
 def agriculture():
     p = 'agriculture'; t = rd(p); calc = take_calc(t)
-    ben = [('saving fertilizers', 'ABOUT 15% LESS ON AVERAGE, UP TO 30%: savings of about 45€, up to 90€ per Ha.'), ('supporting yield', 'In some cases up to 10% higher yield is possible, depending on farm and season.'),
+    ben = [('saving fertilizers', '10–30% LESS, ABOUT 15% ON AVERAGE: savings of about 45€, up to 90€ per Ha.'), ('supporting yield', 'In one case the yield was 14% higher, with more nitrogen within the legal limit.'),
            ('being resilient', 'and cultivating now, the future of agriculture.')]
     stats = [('2 Million', 'TONS OF FERTILIZERS'), ('2 Billion €', 'IN FERTILIZER IMPORTS'), ('20 Million', 'TONS OF CO2')]
     body = hero(t, p, ('5f5c3656', 'pg-agri'), 'Agriculture', '%s <span>%s</span>' % (E('Real-time nutrient sensing'), E('for smart fertilization')),
@@ -114,7 +114,7 @@ def agriculture():
     t = put(t, p, body); t = t.replace('<!--calc-->', calc); wr(p, t)
 
 # ================================================================ HOW DOES IT WORK
-def how():
+def how():  # frame, page header and blue band; the content in between is replaced later by how_it_works.py
     p = 'agriculture/how-does-it-work'; t = rd(p)
     steps = [('81398fa8', 'App screen: registration complete', 'Register your field', [S('Get access to our fertilization'), "Don't worry, your data is yours and only yours."]),
              ('9c459f7f', 'Satellite map of a field in the app', 'Receive an overview', [S('By registering the fields')]),

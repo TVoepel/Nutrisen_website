@@ -52,6 +52,18 @@ The page `/the-npknowledge/` (placeholder text, not linked anywhere) was removed
 
 ## Changes beyond the mirror
 
+- **"How does it work" / "So funktioniert es" rebuilt from the pitch decks (2026-12-24):** the six cards with old app mock-ups are replaced by: headline with
+  the validated nutrients, five steps with photos, comparison with the lab, three app screens (app in testing, launch expected in 2027, works without
+  internet), season timeline for winter wheat, what you need, what it brings. The blue band with the team photo stays. No technical details of the test strip.
+  Texts in both languages: `tools/how_content.py`; page: `tools/how_it_works.py` (after `apply_design_system.py`, before `reader_mode.py`; replaces the content
+  that `restyle.py` writes, safe to re-run); styles: `assets/how.css`, linked on these two pages only; images: `assets/how-*.webp`. On phones, for screen readers
+  and in reader mode the timeline is a plain list.
+  - In the map screenshot the field name is neutral; street names and the location marker of the phone are removed. The originals are not in this repository.
+  - Search description without potassium (nitrate and phosphate are validated), also in `llms.txt`.
+  - Figures aligned on Home, Agriculture, "At a glance" and this page: 10–30% less fertilizer, about 15% on average; 14% higher yield in one case, with more
+    nitrogen within the legal limit (before: "up to 10%"). TRL 6 stays.
+  - Team photo `assets/team-bench-*.webp`: white pixels on the left edge cut off.
+
 - **Nutrient-prices article, update December 2026 (2026-12-05):** new section "Update December 2026: what has changed" / "Aktualisierung Dezember 2026:
   was sich geändert hat" with the Eurostat update of 10 November 2026 (triple superphosphate added, 14 products, 12 reporting Member States, EU medians
   per tonne of nutrient TSP about 1,270 and SSP about 2,230 euro, no change to the prices used by the calculator) and the status of the Agri-food data
@@ -315,6 +327,6 @@ python3 tools/build.py /tmp/nutrisen-work /tmp/nutrisen-out
 ```
 
 Then copy the contents of the output directory over this repository and run, in this order (needs `pip install pillow` and Node.js):
-`prune.py`, `apply_home_split.py`, `add_usecases.py`, `add_calculator.py`, `add_fertilizer_calc.py`, `add_blog.py`, `restyle.py`, `i18n.py`, `optimize.py`, `contact_form.py`, `add_about_nav.py`, `seo.py`, `semantic.py`, `apply_design_system.py`, `reader_mode.py`, `cachebust.py` (all in `tools/`, each as
+`prune.py`, `apply_home_split.py`, `add_usecases.py`, `add_calculator.py`, `add_fertilizer_calc.py`, `add_blog.py`, `restyle.py`, `i18n.py`, `optimize.py`, `contact_form.py`, `add_about_nav.py`, `seo.py`, `semantic.py`, `apply_design_system.py`, `how_it_works.py`, `reader_mode.py`, `cachebust.py` (all in `tools/`, each as
 `python3 tools/<name>.py .`). Copy the new files into a fresh `assets/` first: `home-split.css`, `lang.css`,
-`usecases.css`, `calc.css`, `calc.js`, `fcalc.css`, `fcalc.js`, `fertilizer-prices.json`, `nutrisen-logo.webp`, `blog.css`, `brand.css`, `og-en.jpg`, `og-de.jpg`, `ds-home.css` and the folder `fonts/`. `i18n.py` refuses to run twice on the same files.
+`usecases.css`, `calc.css`, `calc.js`, `fcalc.css`, `fcalc.js`, `fertilizer-prices.json`, `nutrisen-logo.webp`, `blog.css`, `brand.css`, `og-en.jpg`, `og-de.jpg`, `ds-home.css`, `how.css`, `how-*.webp`, `team-bench-*.webp` and the folder `fonts/`. `i18n.py` refuses to run twice on the same files.

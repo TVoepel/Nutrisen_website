@@ -8,7 +8,7 @@
 
 ## Agriculture
 - [Fertilize by need: nitrate sensing for farmers](https://www.nutrisen.eu/agriculture/): Real-time nutrient sensing for smart fertilization: up to 30% less fertilizer and savings of up to 90 EUR per ha are possible. Calculate your own savings.
-- [How it works: nitrate test strips for your field](https://www.nutrisen.eu/agriculture/how-does-it-work/): We developed the first biosensor test strips that can precisely measure the amount of nitrate, phosphate and potassium in plants, directly on the field.
+- [How it works: nitrate test strips for your field](https://www.nutrisen.eu/agriculture/how-does-it-work/): Take plants, press the sap, fill the strip, read the result: how NutriSen measures nitrate in the field and turns it into a nitrogen rate per zone.
 - [Practice cases 2025/2026: less fertilizer](https://www.nutrisen.eu/agriculture/use-cases/): Five practice cases 2025/2026: up to 30 % less fertilizer at the same yield, in individual cases also a higher yield.
 - [NutriSen fertilizer calculator: compare 3 applications](https://www.nutrisen.eu/agriculture/calculator/): Compare your usual fertilization with NutriSen in three applications, with fertilizer price suggestions from official EU data.
 - [Free nitrate test for your field in Bayern](https://www.nutrisen.eu/agriculture/test-your-field/): Do you wonder every year when and how much fertilizer to apply to the field? We are looking for innovators who want to test a new technology for free.
@@ -27,7 +27,7 @@
 ## Deutsch (German versions)
 - [NutriSen auf einen Blick: Fakten, Team, Produkte](https://www.nutrisen.eu/de/nutrisen-at-a-glance/): Die wichtigsten Fakten zur NutriSen GmbH: Nitrat-Biosensor für Landwirte, medizinische Biosensor-Plattform, Team, Forschungsförderung, Auszeichnungen und Kontakt.
 - [Düngen nach Bedarf: Nitratmessung für Landwirte](https://www.nutrisen.eu/de/agriculture/): Nährstoffmessung in Echtzeit für intelligentes Düngen: bis zu 30 % weniger Dünger und Einsparungen von bis zu 90 € pro ha sind möglich. Jetzt selbst berechnen.
-- [So funktioniert es: Nitrat-Teststreifen fürs Feld](https://www.nutrisen.eu/de/agriculture/how-does-it-work/): Wir haben die ersten Biosensor-Teststreifen entwickelt, die die Menge an Nitrat, Phosphat und Kalium in Pflanzen direkt auf dem Feld präzise messen.
+- [So funktioniert es: Nitrat-Teststreifen fürs Feld](https://www.nutrisen.eu/de/agriculture/how-does-it-work/): Pflanzen entnehmen, Saft pressen, Streifen befüllen, Wert ablesen: So misst NutriSen Nitrat auf dem Feld und berechnet die Stickstoffmenge je Zone.
 - [Praxisfälle 2025/2026: weniger Dünger](https://www.nutrisen.eu/de/agriculture/use-cases/): Fünf Praxisfälle 2025/2026: bis zu 30 % weniger Dünger bei gleichem Ertrag, in einzelnen Fällen auch mit höherem Ertrag.
 - [NutriSen Düngerechner: Vergleich von 3 Gaben](https://www.nutrisen.eu/de/agriculture/calculator/): Vergleichen Sie Ihre betriebsübliche Düngung mit NutriSen in drei Gaben, mit Düngerpreis-Vorschlägen aus amtlichen EU-Daten.
 - [Kostenloser Nitrattest für Ihr Feld in Bayern](https://www.nutrisen.eu/de/agriculture/test-your-field/): Fragen Sie sich jedes Jahr, wann und wie viel Dünger Sie auf dem Feld ausbringen sollen? Wir suchen Innovatoren, die eine neue Technologie kostenlos testen möchten.
