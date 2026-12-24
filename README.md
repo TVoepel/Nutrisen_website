@@ -52,10 +52,18 @@ The page `/the-npknowledge/` (placeholder text, not linked anywhere) was removed
 
 ## Changes beyond the mirror
 
+- **US English (2026-12-24):** all English pages use American English: spelling, serial comma, dates ("November 10, 2026"), the euro sign before the amount,
+  percent without a space, "metric ton", `lang="en-US"` and `inLanguage: en-US`. Units stay metric. Official names and source titles keep their own spelling
+  (e.g. "Fertilisers Market Observatory"). Both calculators format numbers and dates the same way (`assets/calc.js`, `assets/fcalc.js`); the German output is
+  unchanged. The menu label is now "How it works".
+- **Titles (2026-12-24):** "CEO" for Tobias Vöpel on all pages and in the structured data (`tools/seo.py`, `tools/facts_content.py`, `tools/restyle.py`,
+  `tools/i18n_strings.py`).
+- **Practice cases (2026-12-24):** one key figure per row on very narrow phones (up to 380 px), because two columns were wider than the screen.
+
 - **Address (2026-12-24):** the company address is now Schulgasse 29, 94315 Straubing. It appears in the Impressum, the legal notice, "At a glance", the
   descriptions and structured data for search engines (`tools/seo.py`), `llms.txt`, `tools/restyle.py`, `tools/facts_content.py` and `tools/i18n_strings.py`.
 
-- **About us, LiveSen-MAP (2026-12-24):** new timeline entry "2023–2026, EIC Transition LiveSen-MAP" in both languages. Facts only from CORDIS (project
+- **About us, LiveSen-MAP (2026-12-24):** new timeline entry "2023–2026" on the EIC Transition project LiveSen-MAP in both languages (heading and text by NutriSen). Facts only from CORDIS (project
   101112868, 1 June 2023 to 31 May 2026, coordinator TUM; article 467880) and the TUM press releases of 20 July 2023 and 27 May 2025. Built by `about()` in
   `tools/restyle.py`; the German addresses of the external pages are in `LINKS_DE` in `tools/i18n_strings.py`. The photo
   (`assets/about-livesen-map-480|800.webp`) is a square crop of the reader photo from "How does it work". The English REDOX SHIELDS button now opens the

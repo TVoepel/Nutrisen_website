@@ -16,7 +16,8 @@ def zone_start(t, zone):
 def a11y(t):
     de = re.search(r'<html[^>]*\blang="de"', t) is not None
     t = re.sub(r'<a href="([^"]*)" class="logo-link"(?! aria-label)', r'<a href="\1" class="logo-link" aria-label="NutriSen"', t)
-    t = re.sub(r'<a href="mailto:Info@nutrisen\.eu"(?! aria-label)', '<a href="mailto:info@nutrisen.eu" aria-label="%s"' % ('E-Mail an NutriSen' if de else 'E-mail NutriSen'), t)
+    t = re.sub(r'<a href="mailto:Info@nutrisen\.eu"(?! aria-label)', '<a href="mailto:info@nutrisen.eu" aria-label="%s"' % ('E-Mail an NutriSen' if de else 'Email NutriSen'), t)
+    if not de: t = t.replace('<span>How does it work </span>', '<span>How it works </span>')
     count = [0]
     def uniq(m):   # the second and later inline SVGs with id="Layer_1" get Layer_1_2, Layer_1_3 ...
         count[0] += 1

@@ -256,3 +256,5 @@ tr:has(.ns-uc-pos .ns-uc-fill) .ns-uc-eco{color:var(--ds-heading)}
 .nb-grid:has(.nb-mol){grid-template-columns:repeat(4,minmax(0,1fr))}
 @media (max-width:1000px){.nb-grid:has(.nb-mol){grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.nb-grid:has(.nb-mol){grid-template-columns:1fr}}
+/* practice cases: one figure per row on very narrow phones (two columns were wider than the screen) */
+@media (max-width:380px){.ns-uc-kpis{grid-template-columns:1fr}}

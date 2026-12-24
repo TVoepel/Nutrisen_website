@@ -114,7 +114,7 @@ def decorate(text, key, lang, dst_dir):
                  '<link rel="alternate" hreflang="en" href="%s">' % url('en', key),
                  '<link rel="alternate" hreflang="x-default" href="%s">' % url('en', key)]
     text = text.replace('</head>', '\n'.join(head) + '\n</head>', 1)
-    text = re.sub(r'<html lang="[^"]*"', '<html lang="%s"' % lang, text, count=1)
+    text = re.sub(r'<html lang="[^"]*"', '<html lang="%s"' % ('en-US' if lang == 'en' else lang), text, count=1)
     if has_pair:
         def a(l, label):
             href = rel(lp(l, key), dst_dir); href = './' if href == '.' else href + '/'

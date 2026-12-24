@@ -22,14 +22,14 @@ BODY = '''<div class="ns-fc">
 <section class="ns-fc-hero"><div class="ns-fc-wrap">
 <p class="ns-fc-eyebrow">Fertilizer calculator</p>
 <h1>NutriSen fertilizer calculator: <span>compare 3 applications</span></h1>
-<p class="ns-fc-lead">Compare your usual fertilization with a NutriSen optimized one. Fertilizer prices are suggested from official EU data and can be replaced by your own purchase prices.</p>
+<p class="ns-fc-lead">Compare your usual fertilization with a NutriSen-optimized one. Fertilizer prices are suggested from official EU data and can be replaced by your own purchase prices.</p>
 </div></section>
 <div class="ns-fc-wrap">
 <div id="ns-fc-app" class="ns-fc-app"><noscript><div class="ns-fc-card">This calculator needs JavaScript.</div></noscript></div>
 <div class="ns-fc-cta"><div><h2>Want exact numbers for your fields?</h2><p>Our sensors and the fertilization platform show what each field really needs.</p></div>
 <a class="ns-fc-btn" href="../test-your-field/">Test your field for free</a></div>
 <p class="ns-fc-disc">May contain market data from the source: European Commission – Agri-food data portal (agridata.ec.europa.eu). These are aggregated EU market data reported by the Member States. No liability is accepted for the up-to-date accuracy of this data or for trading decisions or losses resulting from it. The European Commission, for its part, excludes any liability for the use of its API and portal data. All other prices in this calculator are based on the user's own purchase prices entered by the user.</p>
-<p class="ns-fc-disc">Suggested fertilizer prices come, where shown, from the Eurostat dataset apri_aip_ft “Purchase prices for fertilisers” (annual average 2025, per tonne of nutrient, marked provisional by Eurostat). Values that differ strongly from the EU median are not used. The disclaimer above applies accordingly.</p>
+<p class="ns-fc-disc">Suggested fertilizer prices come, where shown, from the Eurostat dataset apri_aip_ft “Purchase prices for fertilisers” (annual average 2025, per metric ton of nutrient, marked provisional by Eurostat). Values that differ strongly from the EU median are not used. The disclaimer above applies accordingly.</p>
 <p class="ns-fc-disc">Sources: <a href="https://ec.europa.eu/eurostat/databrowser/view/apri_aip_ft" target="_blank" rel="noopener">Eurostat apri_aip_ft</a> · <a href="https://agridata.ec.europa.eu/extensions/DashboardFertiliser/FertiliserPrices.html" target="_blank" rel="noopener">EU Agri-food data portal</a> · Background: <a href="../../blog/nutrient-prices-eu-reporting/">Nutrient prices: why the EU reports them and how to use them</a></p>
 </div></div>
 <script src="../../assets/fcalc.js" defer></script>

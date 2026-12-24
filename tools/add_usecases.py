@@ -26,13 +26,13 @@ for p in PAGES:
 
 # ------------------------------------------------------------------ content
 CASES = [  # farm, variety, fertilizer %, text left of bar, yield lines, economic
-    ('1 · Bayern', 'KWS Emerick', -12, None, ['same yield'], '36 €/ha saved'),
-    ('2 · Bayern', 'Kometus', -10, None, ['same yield'], '30 €/ha saved'),
-    ('3 · Bayern', 'Wheat KWS Carusum', -30, None, ['same yield'], '90 €/ha saved'),
-    ('4 · Niedersachsen', 'KWS Carusum', 25, 'within the DBE', ['+14 % extra yield'], '+150 €/ha revenue'),
-    ('5 · Bayern', 'Spectral', -10, None, ['+5.5 % extra yield', '−4 % protein'], '30 €/ha saved'),
+    ('1 · Bavaria', 'KWS Emerick', -12, None, ['same yield'], '€36/ha saved'),
+    ('2 · Bavaria', 'Kometus', -10, None, ['same yield'], '€30/ha saved'),
+    ('3 · Bavaria', 'Wheat KWS Carusum', -30, None, ['same yield'], '€90/ha saved'),
+    ('4 · Lower Saxony', 'KWS Carusum', 25, 'within the DBE', ['+14% extra yield'], '+€150/ha revenue'),
+    ('5 · Bavaria', 'Spectral', -10, None, ['+5.5% extra yield', '−4% protein'], '€30/ha saved'),
 ]
-def pct(v): return ('+' if v > 0 else '−') + str(abs(v)) + ' %'
+def pct(v): return ('+' if v > 0 else '−') + str(abs(v)) + '%'
 rows = []
 for farm, var, v, within, yl, eco in CASES:
     w = round(abs(v) / 30 * 100, 1)
@@ -48,10 +48,10 @@ BODY = '''<div class="ns-uc">
 <p class="ns-uc-eyebrow">Results from practice</p>
 <h1>Practice cases 2025/2026: <span>less fertilizer, same or higher yield</span></h1>
 <ul class="ns-uc-kpis">
-<li><b>up to −30 %</b><span>fertilizer compared to the standard recommendation</span></li>
-<li><b>up to +14 %</b><span>extra yield in individual cases</span></li>
-<li><b>up to 90 €/ha</b><span>savings on fertilizer costs</span></li>
-<li><b>up to +150 €/ha</b><span>extra revenue in individual cases</span></li>
+<li><b>up to −30%</b><span>fertilizer compared to the standard recommendation</span></li>
+<li><b>up to +14%</b><span>extra yield in individual cases</span></li>
+<li><b>up to €90/ha</b><span>savings on fertilizer costs</span></li>
+<li><b>up to +€150/ha</b><span>extra revenue in individual cases</span></li>
 </ul></div></section>
 <div class="ns-uc-wrap"><div class="ns-uc-card">
 <table class="ns-uc-table"><caption>Practice cases 2025/2026</caption>
@@ -59,10 +59,10 @@ BODY = '''<div class="ns-uc">
 <tbody>
 @@ROWS@@
 </tbody></table>
-<p class="ns-uc-foot">DBE = fertilizer requirement assessment (Düngebedarfsermittlung) under the German Fertilizer Ordinance (standard recommendation). Fertilizer costs: 30 €/ha per 10 % of fertilizer.</p>
-<p class="ns-uc-foot">Results of individual farms. Actual savings and yields depend on site, variety and season.</p>
+<p class="ns-uc-foot">DBE = fertilizer requirement assessment (Düngebedarfsermittlung) under the German Fertilizer Ordinance (standard recommendation). Fertilizer costs: €30/ha per 10% of fertilizer.</p>
+<p class="ns-uc-foot">Results of individual farms. Actual savings and yields depend on site, variety, and season.</p>
 </div>
-<div class="ns-uc-cta"><div><h2>Curious what your field needs?</h2><p>We are looking for partner farms in Bayern and test the nitrate status of your plants for free.</p></div>
+<div class="ns-uc-cta"><div><h2>Curious what your field needs?</h2><p>We are looking for partner farms in Bavaria and test the nitrate status of your plants for free.</p></div>
 <div class="ns-uc-actions"><a class="ns-uc-btn" href="../test-your-field/">Test your field for free</a><a class="ns-uc-link" href="../how-does-it-work/">See how it works</a></div></div>
 <div class="ns-uc-space"></div></div>
 </div>
@@ -85,7 +85,7 @@ t = re.sub(r'(<div data-page-id="b10b79d3[^>]*><div><a href=")\./(")', r'\1../ho
 t = re.sub(r'(<div data-page-id="%s"[^>]*><div><a href=")[^"]*(")' % NEW_ID, r'\1./\2', t)
 t = re.sub(r'<title>[^<]*</title>', '<title>Use cases: less fertilizer, same or higher yield</title>', t, count=1)
 t = re.sub(r'(<meta\s+name="description" content=")[^"]*(")',
-           r'\1Five practice cases 2025/2026: up to 30 % less fertilizer at the same yield, in individual cases also a higher yield.\2', t, count=1, flags=re.S)
+           r'\1Five practice cases 2025/2026: up to 30% less fertilizer at the same yield, in individual cases also a higher yield.\2', t, count=1, flags=re.S)
 t = t.replace('</head>', '<link rel="stylesheet" href="../../assets/usecases.css">\n</head>', 1)
 os.makedirs(os.path.join(ROOT, NEW), exist_ok=True)
 open(os.path.join(ROOT, NEW, 'index.html'), 'w', encoding='utf-8').write(t)

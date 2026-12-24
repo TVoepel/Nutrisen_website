@@ -14,9 +14,9 @@ def section(prefix):
 <div class="ns-calc-in"><h2 id="ns-calc-h">What could NutriSen save on your farm?</h2><p>Move the slider to your farm size.</p>
 <div class="ns-calc-row"><label for="ns-ha">Your farm size</label><output id="ns-ha-out" for="ns-ha" aria-live="polite">100 ha</output></div>
 <input id="ns-ha" type="range" min="10" max="1000" step="10" value="100"><div class="ns-calc-scale" aria-hidden="true"><span>10 ha</span><span>1,000 ha</span></div></div>
-<div class="ns-calc-out"><div><b><em>up to</em> <span data-calc="save">€9,000</span></b><span class="l">possible savings per year, up to 90 € per ha, with up to 30% less fertilizer</span></div>
+<div class="ns-calc-out"><div><b><em>up to</em> <span data-calc="save">€9,000</span></b><span class="l">possible savings per year, up to €90 per ha, with up to 30% less fertilizer</span></div>
 <a class="ns-calc-btn" href="{prefix}agriculture/test-your-field/">Test your field for free</a>
-<small>Up-to value based on fertilizer prices of 2025–2026: 30 € per ha for every 10% less fertilizer. Actual savings depend on current prices and on the farm, see the <a href="{prefix}agriculture/use-cases/">practice cases</a>.</small>
+<small>Up-to value based on fertilizer prices of 2025–2026: €30 per ha for every 10% less fertilizer. Actual savings depend on current prices and on the farm, see the <a href="{prefix}agriculture/use-cases/">practice cases</a>.</small>
 <a class="ns-calc-more" href="{prefix}agriculture/calculator/">Compare your own fertilization in detail</a></div></div>
 <script>{js}</script></section>
 '''
@@ -30,7 +30,7 @@ def put(page, marker, prefix):
     open(f, 'w', encoding='utf-8').write(t)
 
 put('', 'People are excited', '')
-put('agriculture', 'Per year, we aim to save for Europe', '../')
+put('agriculture', 'Each year, we aim to save Europe', '../')
 
 # contact page: pre-fill the farm size chosen in the calculator
 f = os.path.join(root, 'agriculture/test-your-field/index.html'); t = open(f, encoding='utf-8').read()

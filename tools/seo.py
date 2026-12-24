@@ -19,20 +19,21 @@ OG = {'en': 'assets/og-en.jpg', 'de': 'assets/og-de.jpg'}
 OG_ALT = {'en': 'NutriSen: nitrate in the plant sap, measured directly in the field',
           'de': 'NutriSen: Nitrat im Pflanzensaft, direkt auf dem Feld gemessen'}
 LOCALE = {'en': 'en_US', 'de': 'de_DE'}
+LANGCODE = {'en': 'en-US', 'de': 'de'}   # English texts are US English
 ORG_ID = BASE + '/#organization'
 ORG_MIN = {'@type': 'Organization', '@id': ORG_ID, 'name': 'NutriSen GmbH', 'url': BASE + '/', 'logo': BASE + '/assets/nutrisen-logo.webp'}
 def person(name, title, same):
     return {'@type': 'Person', 'name': name, 'jobTitle': title, 'sameAs': [same], 'worksFor': {'@id': ORG_ID}}
 ORG = {
     '@type': 'Organization', '@id': ORG_ID, 'name': 'NutriSen GmbH', 'alternateName': 'NutriSen',
-    'description': 'NutriSen develops electrochemical biosensors. In agriculture, a biosensor measures nitrate in plant juice directly in the field so that farmers can fertilise by need. The same platform is being developed for medical devices.',
+    'description': 'NutriSen develops electrochemical biosensors. In agriculture, a biosensor measures nitrate in plant sap directly in the field so that farmers can fertilize by need. The same platform is being developed for medical devices.',
     'url': BASE + '/', 'logo': BASE + '/assets/nutrisen-logo.webp', 'email': 'info@nutrisen.eu',
     'telephone': '+4923113707127', 'foundingDate': '2023', 'legalName': 'NutriSen GmbH',
     'identifier': {'@type': 'PropertyValue', 'name': 'Handelsregister', 'value': 'HRB 13438, Amtsgericht Straubing'},
     'address': {'@type': 'PostalAddress', 'streetAddress': 'Schulgasse 29', 'postalCode': '94315',
                 'addressLocality': 'Straubing', 'addressCountry': 'DE'},
-    'knowsAbout': ['nitrate sensing in plant juice', 'fertilisation', 'electrochemical biosensors', 'digital health biosensors'],
-    'member': [person('Tobias Vöpel', 'co-CEO', 'https://www.linkedin.com/in/tobias-v%C3%B6pel-6b159756'),
+    'knowsAbout': ['nitrate sensing in plant sap', 'fertilization', 'electrochemical biosensors', 'digital health biosensors'],
+    'member': [person('Tobias Vöpel', 'CEO', 'https://www.linkedin.com/in/tobias-v%C3%B6pel-6b159756'),
                person('Alaa Oughli', 'CTO', 'https://www.linkedin.com/in/alaa-oughli/'),
                person('Nicolas Plumeré', 'CSO', 'https://twitter.com/NicolasPlumere')],
     'award': ['3rd place Innovationspreis Moderne Landwirtschaft', '2nd place Bio-Security Bönen 2022', '3rd prize Plan B Pitch Competition 2022'],
@@ -45,12 +46,12 @@ T = {
   '': ('NutriSen: plant sap nitrate test for precise fertilization',
        'Biosensors measure nitrate in the plant sap right in the field, so you fertilize by need. Up to 30% less fertilizer is possible. Test your field for free.'),
   'medical': ('Biosensors for digital health | NutriSen Medical',
-       'Biosensors for lactate, creatinine and more: direct molecular sensing for medical-device makers and digital health. Get in touch with NutriSen.'),
+       'Biosensors for lactate, creatinine, and more: direct molecular sensing for medical-device makers and digital health. Get in touch with NutriSen.'),
   'agriculture': ('Fertilize by need: nitrate sensing for farmers | NutriSen',
-       'Real-time nutrient sensing for smart fertilization: up to 30% less fertilizer and savings of up to 90 EUR per ha are possible. Calculate your own savings.'),
+       'Real-time nutrient sensing for smart fertilization: up to 30% less fertilizer and savings of up to €90 per ha are possible. Calculate your own savings.'),
   'agriculture/how-does-it-work': ('How it works: nitrate test strips for your field | NutriSen',
        'Take plants, press the sap, fill the strip, read the result: how NutriSen measures nitrate in the field and turns it into a nitrogen rate per zone.'),
-  'agriculture/test-your-field': ('Free nitrate test for your field in Bayern | NutriSen', None),
+  'agriculture/test-your-field': ('Free nitrate test for your field in Bavaria | NutriSen', None),
   'agriculture/use-cases': ('Practice cases 2025/2026: less fertilizer | NutriSen', None),
   'agriculture/calculator': ('NutriSen fertilizer calculator: compare 3 applications', None),
   'agriculture/from-lab-to-field': ('About NutriSen: from the lab to the field', None),
@@ -58,13 +59,13 @@ T = {
   'blog/nutrient-prices-eu-reporting': ('Nutrient prices: why the EU reports them | NutriSen', None),
   'blog/jubil-nitrate-method': ('JUBIL® stem-juice nitrate test explained | NutriSen',
        'Where the JUBIL® stem-juice nitrate test comes from, how it steers the last nitrogen application in winter wheat, and why it works.'),
-  'blog/bbch-winter-wheat-germany-france': ('Wheat nitrogen by BBCH stage: Germany vs France | NutriSen',
+  'blog/bbch-winter-wheat-germany-france': ('Wheat nitrogen by BBCH stage: Germany vs. France | NutriSen',
        'How the BBCH scale guides nitrogen in winter wheat, how Germany and France split the doses, and where the JUBIL® stem-juice nitrate test fits in.'),
   'blog/dwd-bright-sky-api-farmers': ('DWD Bright Sky API: free weather data for farmers | NutriSen',
        'Bright Sky offers the open weather data of the German weather service as a free API. Four uses for farmers with references, and its limits.'),
-  'nutrisen-at-a-glance': ('NutriSen at a glance: facts, team and products', None),
+  'nutrisen-at-a-glance': ('NutriSen at a glance: facts, team, and products', None),
   'blog/oxygen-scavenger-science-advances': ('Science Advances: oxygen scavenger for biosensors | NutriSen',
-       'New paper in Science Advances: an enzymatic oxygen scavenger lifts the accuracy of oxidase-based biosensors for glucose, lactate and creatinine to 99%.'),
+       'New paper in Science Advances: an enzymatic oxygen scavenger lifts the accuracy of oxidase-based biosensors for glucose, lactate, and creatinine to 99%.'),
   'legal-notice': ('NutriSen GmbH Legal Notice',
        'Legal notice (courtesy translation) of NutriSen GmbH, Schulgasse 29, 94315 Straubing, Germany. The German Impressum is binding.'),
   'privacy-policy': ('Privacy Policy | NutriSen',
@@ -175,9 +176,9 @@ def process(f, d):
     graph = [{'@type': 'BreadcrumbList', 'itemListElement': crumbs}] if d not in ('', 'de') else []
     if d in ('', 'de'):
         graph += [ORG, {'@type': 'WebSite', '@id': BASE + '/#website', 'name': 'NutriSen', 'url': BASE + '/',
-                        'publisher': {'@id': BASE + '/#organization'}, 'inLanguage': ['en', 'de']}]
+                        'publisher': {'@id': BASE + '/#organization'}, 'inLanguage': ['en-US', 'de']}]
     if post:
-        graph.append({'@type': 'BlogPosting', 'headline': h1, 'description': desc, 'inLanguage': lang,
+        graph.append({'@type': 'BlogPosting', 'headline': h1, 'description': desc, 'inLanguage': LANGCODE[lang],
                       'datePublished': re.search(r'datetime="([\d-]+)"', t).group(1) if re.search(r'datetime="([\d-]+)"', t) else '2026-11-01',
                       'image': img, 'mainEntityOfPage': page_url, 'author': {'@id': BASE + '/#organization'},
                       'publisher': ORG_MIN})
@@ -191,16 +192,16 @@ def process(f, d):
     if post:
         bp = next((x for x in BC.POSTS if x['slug'] == key.split('/', 1)[1]), None)
         if bp and bp.get('faq'):
-            graph.append({'@type': 'FAQPage', 'inLanguage': lang, 'mainEntity': [
+            graph.append({'@type': 'FAQPage', 'inLanguage': LANGCODE[lang], 'mainEntity': [
                 {'@type': 'Question', 'name': q[lang], 'acceptedAnswer': {'@type': 'Answer', 'text': a[lang]}} for q, a in bp['faq']]})
     if key == FC.FACTS['slug']:
         graph.append(ORG)
-        graph.append({'@type': 'AboutPage', 'name': h1, 'description': desc, 'url': page_url, 'inLanguage': lang,
+        graph.append({'@type': 'AboutPage', 'name': h1, 'description': desc, 'url': page_url, 'inLanguage': LANGCODE[lang],
                       'mainEntity': {'@id': ORG_ID}})
-        graph.append({'@type': 'FAQPage', 'inLanguage': lang, 'mainEntity': [
+        graph.append({'@type': 'FAQPage', 'inLanguage': LANGCODE[lang], 'mainEntity': [
             {'@type': 'Question', 'name': q[lang], 'acceptedAnswer': {'@type': 'Answer', 'text': a[lang]}} for q, a in FC.FACTS['faq']]})
     if key == 'agriculture/calculator':
-        graph.append({'@type': 'WebApplication', 'name': h1, 'description': desc, 'url': page_url, 'inLanguage': lang,
+        graph.append({'@type': 'WebApplication', 'name': h1, 'description': desc, 'url': page_url, 'inLanguage': LANGCODE[lang],
                       'applicationCategory': 'BusinessApplication', 'operatingSystem': 'Any',
                       'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'EUR'},
                       'provider': {'@id': BASE + '/#organization'}})
@@ -288,7 +289,7 @@ def llms(done):
               ('Articles', ['blog'] + [p['key'] and 'blog/' + p['slug'] for p in BC.POSTS])]
     out = ['# NutriSen', '',
            '> NutriSen GmbH, based in Straubing, Germany, develops electrochemical biosensors. In agriculture, a biosensor that measures nitrate '
-           'in plant juice directly in the field and a fertilisation platform help farmers fertilise by need. The same biosensor platform is '
+           'in plant sap directly in the field and a fertilization platform help farmers fertilize by need. The same biosensor platform is '
            'being developed for medical devices. The website is available in English and German.', '']
     for g, keys in groups:
         out += ['## ' + g] + [line(k) for k in keys if (k, 'en') in info] + ['']

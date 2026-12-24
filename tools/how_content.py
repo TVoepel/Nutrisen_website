@@ -9,7 +9,7 @@ def T(en, de): return {'en': en, 'de': de}
 
 
 HERO = {
-    'eyebrow': T('How does it work', 'So funktioniert es'),
+    'eyebrow': T('How it works', 'So funktioniert es'),
     'h1': T(('One strip, one reader, one app:', 'a measured nitrogen rate in minutes'),
             ('Ein Teststreifen, ein Messgerät, eine App:', 'in wenigen Minuten zur Stickstoffmenge')),
     'lead': T('NutriSen measures the nitrate in the plant sap, right in your field. The app turns the reading into a nitrogen rate for each zone.',
@@ -18,7 +18,7 @@ HERO = {
 }
 
 STEPS = {
-    'eyebrow': T('On the field', 'Auf dem Feld'),
+    'eyebrow': T('In the field', 'Auf dem Feld'),
     'h2': T('From the plant to the result in five steps', 'In fünf Schritten von der Pflanze zum Ergebnis'),
     'items': [  # image, alt text, title, text
         ('step1', T('Hands cutting a wheat plant with scissors', 'Hände schneiden eine Weizenpflanze mit der Schere ab'),
@@ -93,7 +93,7 @@ NEED = {
     'eyebrow': T('What you need', 'Was Sie brauchen'),
     'h2': T('Kit once, test strips every season', 'Einmal das Starterkit, jede Saison neue Teststreifen'),
     'items': [  # icon, title, text
-        ('kit', T('Starter kit', 'Starterkit'), T('Reader, sap press and case. You buy it once.', 'Messgerät, Saftpresse und Koffer. Sie kaufen es einmal.')),
+        ('kit', T('Starter kit', 'Starterkit'), T('Reader, sap press, and case. You buy it once.', 'Messgerät, Saftpresse und Koffer. Sie kaufen es einmal.')),
         ('strip', T('Test strips', 'Teststreifen'), T('For single use, about one strip per hectare and year.', 'Einmal verwendbar, etwa ein Streifen pro Hektar und Jahr.')),
         ('app', T('App', 'App'), T('Shows the zones of your fields and the nitrogen rate for each zone. In testing, launch expected in 2027.',
                                     'Zeigt die Zonen Ihrer Felder und die Stickstoffmenge für jede Zone. In der Testphase, Start für 2027 erwartet.')),

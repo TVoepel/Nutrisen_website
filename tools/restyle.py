@@ -72,7 +72,7 @@ def medical():
     p = 'medical'; t = rd(p)
     cards = [('Get lab precision', 'Our biosensor platform can calibrate your device with high precision.'),
              ('Stay ahead', 'Digitalization is only powerful with good data. We can be your new USP.'),
-             ('Innovate. Really.', 'The combination of tools is the secret for exceptional results.')]
+             ('Innovate. Really.', 'The combination of tools is the secret to exceptional results.')]
     mols = [('Glucose', 'TESTED IN HUMAN BLOOD', '(TRL 5)', 5), ('Lactate', 'VALIDATED IN THE LAB', '(TRL 4)', 4), ('Creatinine', 'VALIDATED IN THE LAB', '(TRL 4)', 4), ('Cholesterol', 'CONCEPTUAL PHASE', '(TRL 2)', 2)]
     body = hero(t, p, ('e4fbeee7', 'pg-medical'), 'Medical', E('Biosensors for boosting digital health'),
                 '<p class="nb-lead">%s</p>' % E('A sensor platform for every medical device.'), btn(BOOK, 'Get in touch'))
@@ -90,27 +90,27 @@ def medical():
 # ================================================================ AGRICULTURE
 def agriculture():
     p = 'agriculture'; t = rd(p); calc = take_calc(t)
-    ben = [('saving fertilizers', '10–30% LESS, ABOUT 15% ON AVERAGE: savings of about 45€, up to 90€ per Ha.'), ('supporting yield', 'In one case the yield was 14% higher, with more nitrogen within the legal limit.'),
-           ('being resilient', 'and cultivating now, the future of agriculture.')]
-    stats = [('2 Million', 'TONS OF FERTILIZERS'), ('2 Billion €', 'IN FERTILIZER IMPORTS'), ('20 Million', 'TONS OF CO2')]
+    ben = [('saving fertilizer', '10–30% LESS, ABOUT 15% ON AVERAGE: savings of about €45, up to €90 per ha.'), ('supporting yield', 'In one case the yield was 14% higher, with more nitrogen within the legal limit.'),
+           ('being resilient', 'and cultivating the future of agriculture now.')]
+    stats = [('2 Million', 'METRIC TONS OF FERTILIZER'), ('€2 Billion', 'IN FERTILIZER IMPORTS'), ('20 Million', 'METRIC TONS OF CO2')]
     body = hero(t, p, ('5f5c3656', 'pg-agri'), 'Agriculture', '%s <span>%s</span>' % (E('Real-time nutrient sensing'), E('for smart fertilization')),
                 '<p class="nb-lead">%s</p>' % E('From Germany to every field.'),
                 btn(L(p, 'agriculture/test-your-field'), 'Test your field for free') + '<a class="nb-link" href="%s">%s</a>' % (L(p, 'agriculture/how-does-it-work'), E('See how it works')))
     body += sec('<h2 class="nb-h2">%s</h2><div class="nb-grid" style="margin-top:24px">%s</div><p class="nb-note">%s</p>' % (E('Boost your experience and GROW by'),
-        ''.join('<div class="nb-card nb-card--accent"><h3>%s</h3><p>%s</p></div>' % (E(a), E(b)) for a, b in ben), E('*values calculated for wheat farmers, fertilizer prices 2025–2026: 30€ per Ha for every 10% of fertilizer.')))
+        ''.join('<div class="nb-card nb-card--accent"><h3>%s</h3><p>%s</p></div>' % (E(a), E(b)) for a, b in ben), E('*Values calculated for wheat farmers, fertilizer prices 2025–2026: €30 per ha for every 10% of fertilizer.')))
     body += '<!--calc-->'
-    body += sec('<h2 class="nb-h2">%s</h2><div class="nb-stats">%s</div>' % (E('Per year, we aim to save for Europe'),
+    body += sec('<h2 class="nb-h2">%s</h2><div class="nb-stats">%s</div>' % (E('Each year, we aim to save Europe'),
         ''.join('<div class="nb-stat"><b>%s</b><span>%s</span></div>' % (E(a), E(b)) for a, b in stats)), 'nb-section--navy nb-center')
-    cols = [('7ae1b0c9', 'Proprietary biosensor test strip', [S('Exactly as a blood sugar test'), 'We bring laboratory precision to the field!']),
+    cols = [('7ae1b0c9', 'Proprietary biosensor test strip', [S('Just like a blood sugar test'), 'We bring laboratory precision to the field!']),
             ('9032af26-8241-484e-907e-b3d81dc094cf/l146', 'Satellite data', [S('We all know that fields')]),
-            ('9032af26-8241-484e-907e-b3d81dc094cf/l1036', 'Fertilization platform', [S('All communication and information')])]
+            ('9032af26-8241-484e-907e-b3d81dc094cf/l1036', 'Fertilization platform', [S('All information on how and where')])]
     cards = ''
     for i, (iid, alt, paras) in enumerate(cols):
-        extra = '<div class="nb-actions" style="margin-top:auto;padding-top:14px">%s</div>' % btn(L(p, 'agriculture/how-does-it-work'), 'Check here how does it work', 'nb-btn--blue') if i == 0 else ''
+        extra = '<div class="nb-actions" style="margin-top:auto;padding-top:14px">%s</div>' % btn(L(p, 'agriculture/how-does-it-work'), 'See how it works', 'nb-btn--blue') if i == 0 else ''
         cards += '<div class="nb-card"><div class="nb-cardimg">%s</div>%s%s</div>' % (IMG(t, iid, alt, '(max-width:860px) 90vw, 340px'), ''.join('<p>%s</p>' % E(x) for x in paras), extra)
     body += sec('<div class="nb-grid">%s</div>' % cards)
     body += '<section class="nb-cta"><div class="nb-wrap"><h2>%s</h2><p>%s</p><div class="nb-actions">%s</div></div></section>' % (
-        E('Do you have a farm in Bayern?'), E('We are looking for partners'), btn(L(p, 'agriculture/test-your-field'), 'Test your field for free', 'nb-btn--white'))
+        E('Do you have a farm in Bavaria?'), E('We are looking for partners'), btn(L(p, 'agriculture/test-your-field'), 'Test your field for free', 'nb-btn--white'))
     t = put(t, p, body); t = t.replace('<!--calc-->', calc); wr(p, t)
 
 # ================================================================ HOW DOES IT WORK
@@ -121,17 +121,17 @@ def how():  # frame, page header and blue band; the content in between is replac
              ('cef63917', 'App screen: upgrade to premium', 'Empower your data', ['Satellite data is a beginning, but not enough.', S('Upgrade your account')]),
              ('eeb01f52', 'Wheat plant, plant juice and sensor', 'Check your plants', [S('With the help of satellite'), S('There you can collect')]),
              ('be72870c', 'App screen with the nitrate result', 'Time is gold', [S('At the very spot'), S('Even without internet'), 'No more, no less.']),
-             ('a3800af8', 'App screen: fertilizer amount per zone', 'A win-win situation', [S('NutriSen sensors can help'), S('This could mean savings'), '*fertilizer prices 2025–2026, wheat farmers: 30€ per Ha for every 10% of fertilizer'])]
+             ('a3800af8', 'App screen: fertilizer amount per zone', 'A win-win situation', [S('NutriSen sensors can help'), S('This could mean savings'), '*Fertilizer prices 2025–2026, wheat farmers: €30 per ha for every 10% of fertilizer'])]
     lead = ('<p class="nb-lead">%s <strong>%s</strong> %s</p><p class="nb-lead">%s <strong>%s</strong> %s</p>' % (
         E('Our sensors measure the'), E('exact amount of nutrients'), E('your plants have in the moment of the measurement.'),
         E('Through data retrieved from satellite platforms, we understand'), E('the variability of your field'), E('and calculate the needs for each condition.')))
-    body = hero(t, p, None, 'How does it work', '%s <span>%s</span> %s' % (E('What if your plants'), E('could say'), E('exactly what they need?')), lead)
+    body = hero(t, p, None, 'How it works', '%s <span>%s</span> %s' % (E('What if your plants'), E('could say'), E('exactly what they need?')), lead)
     body += sec('<div class="nb-steps">%s</div>' % ''.join(
         '<div class="nb-card nb-step"><div class="nb-cardimg">%s</div><h3>%s</h3>%s</div>' % (
             IMG(t, iid, alt, '(max-width:860px) 90vw, 330px'), E(title), ''.join('<p>%s</p>' % E(x) for x in paras)) for iid, alt, title, paras in steps))
     body += '<section class="nb-cta"><div class="nb-wrap"><div class="nb-split"><div>%s</div><div><h2>%s</h2><p>%s</p><p>%s</p><div class="nb-actions">%s</div></div></div></div></section>' % (
         ('<img src="../../assets/team-bench-768.webp" srcset="../../assets/team-bench-480.webp 480w,../../assets/team-bench-768.webp 768w,../../assets/team-bench-1200.webp 1200w" sizes="(max-width:860px) 90vw, 520px" alt="%s" decoding="async" width="1200" height="1002">' % A('The NutriSen team')), E("We've got your back"),
-        E('Power up the experience that you have, with the technology we can provide.'), E(S("The climate and environment")),
+        E('Power up the experience you have with the technology we can provide.'), E(S("The climate and environment")),
         btn(L(p, 'agriculture/test-your-field'), 'Test your field', 'nb-btn--white'))
     wr(p, put(t, p, body))
 
@@ -142,9 +142,9 @@ def test():
     box = re.search(r'<div id="form-module-[^"]*"[^>]*class="form-container[^"]*">', t); assert box   # holds the theme's CSS variables for the form
     form = m.group(0).replace('<input type="text" data-required="true"', '<input id="Name" type="text" data-required="true"', 1).replace('<textarea data-id=', '<textarea id="Message" data-id=', 1)   # the labels point at these ids
     mail = re.search(r'href="(mailto:[^"]+)"', t).group(1); tel = re.search(r'href="(tel:[^"]+)"', t).group(1)
-    body = hero(t, p, ('abb51ae4', 'pg-test'), 'Test your field', E('Do you have a farm in Bayern?'), '<p class="nb-lead">%s</p>' % E('We are looking for partners'), sm=True)
+    body = hero(t, p, ('abb51ae4', 'pg-test'), 'Test your field', E('Do you have a farm in Bavaria?'), '<p class="nb-lead">%s</p>' % E('We are looking for partners'), sm=True)
     body += sec('<div class="nb-contact"><div class="nb-card nb-form">%s%s</div><div class="nb-card"><h2>%s</h2><p>%s <a href="%s">+49 231 13707127</a></p><p>%s <a href="%s">info@nutrisen.eu</a></p><p>%s</p></div></div>' % (
-        box.group(0), form + '</div>', E("Let's measure the nitrate of your plants."), E('Telefon:'), A(tel), E('E-mail:'), A(mail), E('Headquarters: Straubing, Germany.')))
+        box.group(0), form + '</div>', E("Let's measure the nitrate of your plants."), E('Telefon:'), A(tel), E('Email:'), A(mail), E('Headquarters: Straubing, Germany.')))
     wr(p, put(t, p, body))
 
 # ================================================================ ABOUT US
@@ -155,7 +155,7 @@ def about():
              ('2018', 'PoC LiveSEN', [S('As part of the ERC'), None], '07f8e945', 'Handheld sensor device in a field', links[1]),
              ('2020', 'PoC eConfidence', [S('The EU-funded eCONFIDENCE')], '1f1b9e3c', 'Multisensory test strips', links[2]),
              ('2021', 'EXIST Research Transfer', [S('After publishing outstanding'), S('Within EXIST')], 'a9d2abf3', 'Hand in a blue glove holding a wheat plant', links[3]),
-             ('2023–2026', 'EIC Transition LiveSen-MAP', [S('LiveSen-MAP was the first'), S('The project combined test strips'), S('In 2023 we founded NutriSen')], 'assets/about-livesen-map',
+             ('2023–2026', 'From research project to the field', [S('How much fertilizer does each part'), S('LiveSen-MAP combines test strips'), S('To put this technology into practice')], 'assets/about-livesen-map',
               'Handheld reader showing a nitrate result', 'https://cordis.europa.eu/article/id/467880-smarter-fertilisation-one-crop-at-a-time')]
     items[0] = items[0][:5] + ('https://cordis.europa.eu/project/id/715900',)   # the old page linked the German CORDIS page here; i18n.py sets it on the German page
     ERC, EIC = 'European Research Council (ERC) under Horizon 2020', 'European Innovation Council (EIC) under Horizon Europe'
@@ -167,8 +167,8 @@ def about():
         if y in FUND:   # EU funding note with the CORDIS record of the project
             gid, pname, funder = FUND[y]
             ps += '<p class="nb-funding">%s <a href="https://cordis.europa.eu/project/id/%s" target="_blank" rel="noopener">%s</a></p>' % (
-                E('Funded by the %s, grant agreement No %s.' % (funder, gid)), gid, E('View %s on CORDIS' % pname))
-        if y == '2018': ps += '<p class="nb-credit">%s</p>' % E('Foto: Food Hub NRW')
+                E('Funded by the %s, grant agreement No. %s.' % (funder, gid)), gid, E('View %s on CORDIS' % pname))
+        if y == '2018': ps += '<p class="nb-credit">%s</p>' % E('Photo: Food Hub NRW')
         if y == '2023–2026':
             ps += '<p class="nb-funding">%s %s</p>' % (E('TUM press releases:'), ' · '.join('<a href="%s" target="_blank" rel="noopener">%s</a>' % (TUM + u, E(d)) for u, d in (
                 ('duengen-20-einfach-praezise-und-digital', 'July 2023'), ('smart-fertilization-with-biosensor-strips', 'May 2025'))))
@@ -204,11 +204,11 @@ def home():
     p = ''; t = rd(p)
     starts = [m.start() for m in re.finditer(r'<div data-zone-type="content" class="section section-root', t)]
     at = max(s for s in starts if s < t.find('People are excited'))
-    aw = [('bde581b1', 'Award ceremony of the Plan B Pitch Competition', 'Plan B Competition, Straubing.', ['3rd Prize in the Plan B Pitch Competition 2022!', S('Side-by-Side with start-ups')], ''),
+    aw = [('bde581b1', 'Award ceremony of the Plan B Pitch Competition', 'Plan B Competition, Straubing.', ['3rd Prize in the Plan B Pitch Competition 2022!', S('Side by side with startups')], ''),
           ('601ec95f', 'Logo of the Bio-Security competition', 'Bio-Security, Bönen.', [S('Since 2007'), S('In 2022, we secured')], ' contain'),
           ('945aded1', 'Logo of the Innovationspreis Moderne Landwirtschaft', 'Forum Moderne Landwirtschaft, Berlin.', ['What a night in Berlin!', S('We are very proud')], ' contain')]
     # Team cards (three members; the text above them says "Three nations united for one goal").
-    team = [('b76c62ba', 'Tobias Vöpel', 'co-CEO', S('Father, husband'), 'linkedin.com/in/tobias'), ('ffefe5f4', 'Alaa Oughli', 'CTO', S('Leading scientist'), 'alaa-oughli'), ('48bc2463', 'Nicolas Plumeré', 'CSO', S("Nicolas's vision"), 'NicolasPlumere')]
+    team = [('b76c62ba', 'Tobias Vöpel', 'CEO', S('Father, husband'), 'linkedin.com/in/tobias'), ('ffefe5f4', 'Alaa Oughli', 'CTO', S('The leading scientist'), 'alaa-oughli'), ('48bc2463', 'Nicolas Plumeré', 'CSO', S("Nicolas's vision"), 'NicolasPlumere')]
     hrefs = re.findall(r'href="((?:https://(?:de\.|www\.)?linkedin\.com/in/[^"]+|https://twitter\.com/[^"]+|mailto:[^"]+))"', t)
     def link_for(key):
         return next(h for h in hrefs if key in h) if key != 'linkedin.com/in/tobias' else next(h for h in hrefs if 'tobias-v' in h)
@@ -221,10 +221,10 @@ def home():
     for iid, name, role, bio, key in team:
         ln = link_for(key); soc = 'Twitter' if 'twitter.com' in ln else 'LinkedIn'
         members += '<div class="nb-card nb-team">%s<div class="nb-team-body"><h3>%s</h3><p class="nb-role">%s</p><p>%s</p><div class="nb-chips"><a class="nb-chip" href="%s" target="_blank" rel="noopener">%s</a><a class="nb-chip" href="%s">%s</a></div></div></div>' % (
-            IMG(t, iid, name, '(max-width:860px) 90vw, 260px'), E(name), E(role), E(bio), A(ln), soc, A(mail_for(name)), E('E-mail'))
+            IMG(t, iid, name, '(max-width:860px) 90vw, 260px'), E(name), E(role), E(bio), A(ln), soc, A(mail_for(name)), E('Email'))
     body = (sec('<h2 class="nb-h2 nb-center">%s</h2><div class="nb-grid" style="margin-top:28px">%s</div>' % (E('People are excited about us'), awards), 'nb-section--white') +
             sec('<h2 class="nb-h2">%s</h2><p class="nb-sub">%s</p><div class="nb-grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%%,240px),1fr))">%s</div>' % (
-                E('Diversity is our super power'), E(S('Three nations united')), members), 'nb-section--white'))
+                E('Diversity is our superpower'), E(S('Three nations united')), members), 'nb-section--white'))
     s, e = region(t)
     t = t[:at] + '<div class="nb">' + body + '</div>\n' + t[e:]
     wr(p, t.replace('</head>', '<link rel="stylesheet" href="assets/brand.css">\n</head>', 1))
